@@ -13,7 +13,7 @@ import { orgs } from "../lib/load";
       if (location.pathname === "/" && page) location.replace(`/${page}/`);
     })();
   </script>
-  <PageHead title="Find an organization" search={false}><p>Search and filter every org, then save or compare the ones you like.</p></PageHead>
+  <PageHead title="Find an organization" search={false} plain />
   <main id="main"><Explore /></main>
   <OrgDataJson />
   <script src="../scripts/organizations.ts"></script>

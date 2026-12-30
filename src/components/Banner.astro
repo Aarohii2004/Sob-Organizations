@@ -1,0 +1,9 @@
+---
+import { NEXT_OPENING } from "../lib/constants";
+---
+<aside class="ban" aria-label="Summer of Bitcoin 2027">
+  <p>{NEXT_OPENING.estimate
+    ? <><b>Summer of Bitcoin 2027 dates aren't announced yet.</b> Applications opened on 1 February in 2026. <a href="https://www.summerofbitcoin.org/how-it-works">Check the official page</a></>
+    : <><b>Summer of Bitcoin 2027 is announced.</b> <a href="https://www.summerofbitcoin.org/how-it-works">Read the official page</a></>}</p>
+  <p>{NEXT_OPENING.estimate ? "Same date in 2027:" : "Applications open in"} <b class="count" data-countdown={NEXT_OPENING.date}>1 February 2027</b></p>
+</aside>

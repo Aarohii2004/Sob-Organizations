@@ -1,0 +1,9 @@
+---
+import type { LoadedOrg } from "../lib/load";
+const { org } = Astro.props as { org: LoadedOrg };
+const { area, short, logo } = org.data;
+---
+<div class:list={["mono", { dk: area === "wallet" }]} style={`--k:var(--${area})`} aria-hidden="true">
+  {short}
+  {logo && <img src={`https://github.com/${logo}.png?size=112`} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" />}
+</div>

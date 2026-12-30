@@ -1,0 +1,17 @@
+---
+import { REPO_URL } from "../lib/constants";
+import { ownStars } from "../lib/load";
+const { search = true } = Astro.props as { search?: boolean };
+---
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="" />SoB Explorer</a>
+  {search && (
+    <form action="/#explore" role="search"><input id="nav-q" name="q" type="search" placeholder="Search orgs" aria-label="Search orgs" /></form>
+  )}
+  <a href="/#explore">Orgs</a>
+  <a href="/#match">Match me</a>
+  <a href="/getting-started/">Get started</a>
+  <a href="/compare/">Compare (<span data-count-of="compare">0</span>)</a>
+  <a href="/shortlist/">Shortlist (<span data-count-of="saved">0</span>)</a>
+  <a class="star" href={REPO_URL}>Star on GitHub{ownStars !== undefined && <b>{ownStars.toLocaleString("en-US")}</b>}</a>
+</nav>

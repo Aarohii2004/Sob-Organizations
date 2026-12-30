@@ -153,9 +153,9 @@ test("header dropdowns open one at a time and close on Escape or a click elsewhe
   await page.goto("/odds/");
   const menu = page.locator("[data-menu]");
   if (await menu.isVisible()) await menu.click();
-  const [works, about] = [page.locator(".drop").first(), page.locator(".drop").last()];
+  const [about, works] = [page.locator(".drop").first(), page.locator(".drop").last()];
   await works.locator("summary").click();
-  await expect(works.getByRole("link", { name: "Calendar" })).toBeVisible();
+  await expect(works.getByRole("link", { name: "Timeline" })).toBeVisible();
   await about.locator("summary").click();
   await expect(about.getByRole("link", { name: "Contact" })).toBeVisible();
   await expect(works).not.toHaveAttribute("open");
@@ -163,8 +163,19 @@ test("header dropdowns open one at a time and close on Escape or a click elsewhe
   await expect(about).not.toHaveAttribute("open");
   await expect(about.locator("summary")).toBeFocused();
   await works.locator("summary").click();
-  await page.locator("h1").click();
+  await page.locator("footer h3").first().click();
   await expect(works).not.toHaveAttribute("open");
+});
+
+test("dropdown links reach a section or a filtered list", async ({ page }) => {
+  await page.goto("/getting-started/");
+  await visit(page, /^Program Structure/);
+  await expect(page).toHaveURL("/getting-started/#rounds");
+  await expect(page.locator("#rounds")).toBeInViewport();
+  await expect(page.locator(".drop[open]")).toHaveCount(0);
+  await visit(page, /^2026 Orgs/);
+  await expect(page).toHaveURL("/organizations/?summer=2026");
+  await expect(page.locator("#count")).toContainText("of 79");
 });
 
 test("header links change page without a reload and show where you are", async ({ page }) => {
@@ -172,8 +183,8 @@ test("header links change page without a reload and show where you are", async (
   await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true; });
   for (const [name, path, title] of [
     [/^Organizations/, "/organizations/", "Find an organization"], [/^Match me/, "/match/", "Match me with an org"],
-    [/^Odds/, "/odds/", /1 in 6/], [/^Calendar/, "/calendar/", "How the 2026 calendar ran"],
-    [/^Get started/, "/getting-started/", "Getting started"], [/^Compare/, "/compare/", "Compare organizations"], [/^Shortlist/, "/shortlist/", "Your shortlist"],
+    [/^Selection Odds/, "/odds/", /1 in 6/], [/^Timeline/, "/calendar/", "How the 2026 calendar ran"],
+    [/^Getting Started/, "/getting-started/", "Getting started"], [/^Compare/, "/compare/", "Compare organizations"], [/^Shortlist/, "/shortlist/", "Your shortlist"],
   ] as const) {
     await visit(page, name);
     await expect(page).toHaveURL(path);
@@ -192,7 +203,7 @@ test("filters survive leaving the page, Back, Forward and a refresh", async ({ p
   const count = await page.locator(visibleCards).count();
   await page.locator(`${visibleCards} .ct a`).first().click();
   await expect(page).toHaveURL(/organizations\/[a-z0-9-]+\/$/);
-  await visit(page, /^Odds/);
+  await visit(page, /^Selection Odds/);
   await expect(page).toHaveURL("/odds/");
   await page.goBack();
   await page.goBack();
@@ -243,7 +254,7 @@ test("the theme stays when you change page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
-  await visit(page, /^Calendar/);
+  await visit(page, /^Timeline/);
   await expect(page).toHaveURL("/calendar/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();

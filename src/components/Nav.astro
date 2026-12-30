@@ -7,13 +7,10 @@ const { search = true } = Astro.props as { search?: boolean };
 type Link = { href: string; text: string; list?: "compare" | "saved" };
 type Group = { text: string; links: Link[] };
 const items: (Link | Group)[] = [
-  { text: "About", links: [
-    { href: "/", text: "Home" },
-    { href: "/about/", text: "About the Data" },
-    { href: "/api/", text: "Data API" },
-    { href: "/privacy/", text: "Privacy" },
-    { href: "/contact/", text: "Contact" },
-  ] },
+  { href: "/organizations/", text: "Organizations" },
+  { href: "/match/", text: "Match me" },
+  { href: "/compare/", text: "Compare", list: "compare" },
+  { href: "/shortlist/", text: "Shortlist", list: "saved" },
   { text: "How it works", links: [
     { href: "/getting-started/#rounds", text: "Program Structure" },
     { href: "/calendar/", text: "Timeline" },
@@ -23,10 +20,13 @@ const items: (Link | Group)[] = [
     { href: "/odds/", text: "Selection Odds" },
     { href: "https://guide.summerofbitcoin.org", text: "Student Guide ↗" },
   ] },
-  { href: "/organizations/", text: "Organizations" },
-  { href: "/match/", text: "Match me" },
-  { href: "/compare/", text: "Compare", list: "compare" },
-  { href: "/shortlist/", text: "Shortlist", list: "saved" },
+  { text: "About", links: [
+    { href: "/", text: "Home" },
+    { href: "/about/", text: "About the Data" },
+    { href: "/api/", text: "Data API" },
+    { href: "/privacy/", text: "Privacy" },
+    { href: "/contact/", text: "Contact" },
+  ] },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 /** "page" on the link's own page, "true" on pages below it, such as one org. */

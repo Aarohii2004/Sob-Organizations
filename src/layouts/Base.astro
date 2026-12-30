@@ -4,6 +4,7 @@ import "@fontsource/ubuntu/latin-500.css";
 import "@fontsource/ubuntu/latin-700.css";
 import "@fontsource/ubuntu/latin-700-italic.css";
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import Footer from "../components/Footer.astro";
 
 interface Props { title: string; description: string; noindex?: boolean }
@@ -35,6 +36,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL("/og.png", Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+    <ClientRouter />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +45,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <Footer />
     <div class="tip" id="toast" role="status" hidden></div>
     <script src="../scripts/theme.ts"></script>
+    <script src="../scripts/nav.ts"></script>
     <script src="../scripts/lists.ts"></script>
     <script src="../scripts/countdown.ts"></script>
   </body>

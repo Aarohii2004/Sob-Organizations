@@ -35,4 +35,6 @@ system.addEventListener("change", apply);
 addEventListener("storage", (event) => { if (event.key === KEY || event.key === null) { chosen = read(); apply(); } });
 addEventListener("pageshow", (event) => { if (event.persisted) { chosen = read() ?? chosen; apply(); } });
 
+// The router replaces the attributes on <html>, so set the theme again before the new page is drawn.
+document.addEventListener("astro:after-swap", apply);
 apply();

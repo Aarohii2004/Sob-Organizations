@@ -1,4 +1,5 @@
 import { MAX_COMPARE } from "../lib/constants";
+import { onPage } from "./lifecycle";
 
 /** The shortlist and compare list. They live in this browser and are shared by every page. */
 export type ListName = "saved" | "compare";
@@ -69,9 +70,10 @@ addEventListener("storage", (event) => {
 addEventListener("pageshow", (event) => { if (event.persisted) { lists.saved = read("saved"); lists.compare = read("compare"); changed(); } });
 
 /* Org logos sit on top of the letters, and disappear if they can't load. */
-for (const img of document.querySelectorAll<HTMLImageElement>(".mono img")) {
-  if (img.complete && !img.naturalWidth) img.remove();
-  else img.addEventListener("error", () => img.remove());
-}
-
-paint();
+onPage("body", (body) => {
+  for (const img of body.querySelectorAll<HTMLImageElement>(".mono img")) {
+    if (img.complete && !img.naturalWidth) img.remove();
+    else img.addEventListener("error", () => img.remove());
+  }
+  paint();
+});

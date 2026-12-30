@@ -24,6 +24,7 @@ This is an independent community project. It is not run or endorsed by Summer of
 **Find an org**
 
 - **Search and filters** by summer, area, stack and topic. The filters stay in view while you scroll, and the link keeps your choices so you can share it
+- **Load more** opens the list 24 orgs at a time, and Back returns you to the same spot
 - **Match me:** pick your stack, interests and track, and get orgs with the reasons they fit
 - **Find with AI:** a ready prompt that lets any assistant read the data and send back a shortlist link
 

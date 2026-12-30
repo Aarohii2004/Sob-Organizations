@@ -14,6 +14,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Set the theme before the page is drawn, so it doesn't flash. src/scripts/theme.ts does the rest.
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("sob-explorer:theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -32,6 +41,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <slot />
     <Footer />
     <div class="tip" id="toast" role="status" hidden></div>
+    <script src="../scripts/theme.ts"></script>
     <script src="../scripts/lists.ts"></script>
     <script src="../scripts/countdown.ts"></script>
   </body>

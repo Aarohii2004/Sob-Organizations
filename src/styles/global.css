@@ -183,6 +183,8 @@ dialog::backdrop{background:#22140acc}
 .nav form input{width:190px;min-height:40px;padding:0 14px;border:1.5px solid currentColor;border-radius:8px;background:none}
 .nav form input::placeholder{color:inherit;opacity:.75}
 .nav .star{gap:8px;padding:0 14px;border:1.5px solid currentColor;border-radius:8px}
+.theme{display:grid;place-items:center;width:44px;height:44px;padding:0;border:1.5px solid currentColor;border-radius:8px;background:none}
+:root:not([data-theme]) .theme,:root[data-theme=light] .sun,:root[data-theme=dark] .moon{display:none}
 .count{font-variant-numeric:tabular-nums;font-weight:700}
 .crumb{font-size:15px}
 .phead{background:var(--sun);color:var(--on)}

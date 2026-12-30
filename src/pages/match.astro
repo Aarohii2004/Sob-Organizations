@@ -5,7 +5,7 @@ import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
 import { stackCounts } from "../lib/load";
 ---
-<Base title="Match me with an org | SoB Explorer" description="Pick your stack, interests and track, and see which Summer of Bitcoin organizations fit you and why.">
+<Base title="Match me with an org | SoB Organizations" description="Pick your stack, interests and track, and see which Summer of Bitcoin organizations fit you and why.">
   <PageHead title="Match me with an org" crumb="Match me"><p>Pick what you write and what you care about. Orgs rank higher when the stack and area fit, when they took part in 2026, and when they keep coming back.</p></PageHead>
   <main id="main"><MatchMe stacks={stackCounts.map(([s]) => s)} /></main>
   <OrgDataJson />

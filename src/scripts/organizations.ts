@@ -10,6 +10,7 @@ onPage("#fil", (fil, signal) => {
   const { orgs, byId } = orgData();
   const cards = new Map([...document.querySelectorAll<HTMLElement>("#grid .card")].map((c) => [c.dataset.id!, c]));
   const boxes = fil.querySelectorAll<HTMLInputElement>("input[data-group]");
+  const wide = matchMedia("(min-width: 861px)");
   const q = $<HTMLInputElement>("q"), sort = $<HTMLSelectElement>("sort");
   // The address is the source of truth, so links, refresh and the Back button all agree.
   let filters = fromQuery(location.search, orgs.flatMap((o) => o.stack), orgs.flatMap((o) => o.topics));
@@ -69,6 +70,9 @@ onPage("#fil", (fil, signal) => {
     const list = filters[group as Group];
     filters[group as Group] = list.includes(value!) ? list.filter((v) => v !== value) : [...list, value!];
     update();
+    // The filters stay in view far down the list, so bring the new results back to their start.
+    const results = fil.parentElement!;
+    if (wide.matches && results.getBoundingClientRect().top < 0) results.scrollIntoView({ behavior: "instant" });
   });
   for (const find of fil.querySelectorAll(".find")) find.addEventListener("input", paintGroups);
   for (const more of fil.querySelectorAll<HTMLElement>(".more")) more.addEventListener("click", () => {
@@ -81,10 +85,19 @@ onPage("#fil", (fil, signal) => {
   sort.addEventListener("change", () => { filters.sort = sort.value as Sort; update(); });
   document.addEventListener("lists", paintTray, { signal });
 
+  // The filters scroll on their own, so they end at the bottom of the window wherever the page is.
+  const fit = () => {
+    const top = Math.max(0, fil.parentElement!.getBoundingClientRect().top);
+    fil.style.setProperty("--room", `${Math.max(240, innerHeight - top)}px`);
+  };
+  addEventListener("scroll", fit, { signal, passive: true });
+  addEventListener("resize", fit, { signal });
+
   q.value = filters.q;
   sort.value = filters.sort;
   (fil as HTMLDetailsElement).open = innerWidth > 860;
   remember("filters", toQuery(filters));
   render();
   paintTray();
+  fit();
 });

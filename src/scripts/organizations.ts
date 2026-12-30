@@ -4,6 +4,8 @@ import { onPage, replaceUrl } from "./lifecycle";
 import { getList } from "./lists";
 import { remember } from "./session";
 
+/** Cards per "Load more". It divides by 2, 3 and 4, so the last row is full. */
+const PAGE = 24;
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
 onPage("#fil", (fil, signal) => {
@@ -15,15 +17,25 @@ onPage("#fil", (fil, signal) => {
   // The address is the source of truth, so links, refresh and the Back button all agree.
   let filters = fromQuery(location.search, orgs.flatMap((o) => o.stack), orgs.flatMap((o) => o.topics));
 
+  // How many cards are open. It is kept with the history entry, so Back returns to the same spot.
+  let limit = Math.max(PAGE, Number(history.state?.shown) || 0);
+  function setLimit(value: number) {
+    limit = value;
+    history.replaceState({ ...history.state, shown: value }, "");
+  }
+
   function render() {
     const shown = sortOrgs(orgs.filter((o) => matches(o, filters)), filters.sort);
-    const ids = new Set(shown.map((o) => o.id));
+    const ids = new Set(shown.slice(0, limit).map((o) => o.id));
+    const left = shown.length - ids.size;
     const active = isActive(filters);
     for (const [id, card] of cards) card.hidden = !ids.has(id);
     $("grid").append(...shown.map((o) => cards.get(o.id)!));
     $("count").textContent = active ? `${shown.length} of ${orgs.length} organizations` : `${orgs.length} organizations since 2021`;
     $("clear").hidden = !active;
     $("none").hidden = shown.length > 0;
+    $("load").hidden = !left;
+    $("load").textContent = `Load more (${left} remaining)`;
     for (const box of boxes) {
       const group = box.dataset.group as Group, value = box.dataset.value!;
       box.checked = filters[group].includes(value);
@@ -61,8 +73,17 @@ onPage("#fil", (fil, signal) => {
     const query = toQuery(filters);
     replaceUrl(query ? `?${query}` : location.pathname);
     remember("filters", query);
+    setLimit(PAGE);
     render();
   }
+
+  $("load").addEventListener("click", () => {
+    const first = limit;
+    setLimit(limit + PAGE);
+    render();
+    // Keyboard users carry on from the first new card.
+    document.querySelectorAll<HTMLElement>("#grid .card:not([hidden]) .ct a")[first]?.focus({ preventScroll: true });
+  });
 
   fil.addEventListener("change", (event) => {
     const { group, value } = (event.target as HTMLInputElement).dataset;
@@ -99,5 +120,8 @@ onPage("#fil", (fil, signal) => {
   remember("filters", toQuery(filters));
   render();
   paintTray();
+  // The router scrolls before this code folds the filters and hides cards, so go back to the saved spot again.
+  const saved = Number(history.state?.scrollY) || 0;
+  if (saved) scrollTo({ top: saved, behavior: "instant" });
   fit();
 });

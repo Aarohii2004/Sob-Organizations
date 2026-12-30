@@ -88,6 +88,7 @@ Open http://localhost:4321.
 
 ```
 data/organizations/   one JSON file per org, checked on every build
+public/logos/         logos kept on this site, one per org
 src/lib/              filters, matching and the treemap, all unit tested
 src/components/       page sections and shared parts
 src/layouts/          the shell around every page
@@ -98,7 +99,9 @@ tests/                unit and browser tests
 
 ## Contribute
 
-Fixing data is the easiest way to start, because each org is a single JSON file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Fixing data is the easiest way to start, because each org is a single JSON file. [CONTRIBUTING.md](CONTRIBUTING.md) explains every field and how to add a logo.
+
+These orgs still need a logo: Lightning Network, lnprototest, pyasic and python-bitcoin-utils.
 
 Found a mistake or have an idea? [Open an issue](https://github.com/Aarohii2004/Sob-Organizations/issues/new/choose).
 

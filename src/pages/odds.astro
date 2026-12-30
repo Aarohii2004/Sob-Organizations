@@ -1,0 +1,11 @@
+---
+import Odds from "../components/Odds.astro";
+import PageHead from "../components/PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { FUNNEL_2026 } from "../lib/constants";
+const [[, applied], , [, proposal], [, selected]] = FUNNEL_2026;
+---
+<Base title="Selection odds | SoB Explorer" description="How many people applied to Summer of Bitcoin each year, how many were selected, and where people left in 2026.">
+  <PageHead title={`Reach the proposal round and the odds become 1 in ${Math.round(proposal / selected)}`} crumb="Odds"><p>In 2026, {applied.toLocaleString("en-US")} people applied and {selected} got in. Most of the cut happened before anyone read a proposal.</p></PageHead>
+  <main id="main"><Odds /></main>
+</Base>

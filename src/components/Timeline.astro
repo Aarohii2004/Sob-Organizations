@@ -12,8 +12,6 @@ const steps = [
 ---
 <section class="band" id="timeline">
   <div class="in">
-    <h2>How the 2026 calendar ran</h2>
-    <p>Use it to plan ahead. The program pays its stipend in bitcoin, in two parts, after the mid-term and final evaluations.</p>
     <ol class="tl">{steps.map(([name, when, text]) => <li><b>{name}</b><span>{when}</span><p>{text}</p></li>)}</ol>
     <p class="nt"><b>2027 dates were not published when this was checked on 30 December 2026.</b> If applications open on 1 February again, that is in <span data-countdown={NEXT_OPENING.date}>February 2027</span>. Confirm everything on <a href="https://www.summerofbitcoin.org/how-it-works">the official page</a>.</p>
   </div>

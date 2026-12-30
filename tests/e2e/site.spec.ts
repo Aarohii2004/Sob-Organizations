@@ -4,6 +4,7 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => { throw error; });
   // Logos come from GitHub. Tests shouldn't depend on it.
   await page.route("https://github.com/**", (route) => route.abort());
+  await page.route("https://api.github.com/**", (route) => route.fulfill({ json: { stargazers_count: 1234 } }));
 });
 
 const visibleCards = ".card:not([hidden])";
@@ -298,6 +299,26 @@ test("Star opens GitHub in a new tab", async ({ page, context }) => {
   const [tab] = await Promise.all([context.waitForEvent("page"), page.locator(".star").click()]);
   await expect(tab).toHaveURL(/^https:\/\/github\.com\/Aarohii2004\/Sob-Organizations/);
   await expect(page).toHaveURL("/");
+});
+
+test("the header shows the star count and asks GitHub once", async ({ page }) => {
+  let asked = 0;
+  await page.route("https://api.github.com/**", (route) => { asked++; return route.fulfill({ json: { stargazers_count: 1234 } }); });
+  await page.goto("/");
+  await expect(page.locator("[data-stars]")).toHaveText("1,234");
+  await visit(page, /^Match me/);
+  await expect(page).toHaveURL("/match/");
+  await expect(page.locator("[data-stars]")).toHaveText("1,234");
+  await page.reload();
+  await expect(page.locator("[data-stars]")).toHaveText("1,234");
+  expect(asked).toBe(1);
+});
+
+test("the star button still works when GitHub doesn't answer", async ({ page }) => {
+  await page.route("https://api.github.com/**", (route) => route.fulfill({ status: 403, json: {} }));
+  await page.goto("/");
+  await expect(page.locator("[data-stars]")).toHaveText("★");
+  await expect(page.locator(".star")).toHaveAttribute("href", /Sob-Organizations/);
 });
 
 test("the theme stays when you change page", async ({ page }) => {

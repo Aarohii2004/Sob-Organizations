@@ -1,21 +1,39 @@
 ---
-import Explore from "../components/Explore.astro";
+import Banner from "../components/Banner.astro";
 import Hero from "../components/Hero.astro";
-import MatchMe from "../components/MatchMe.astro";
-import Odds from "../components/Odds.astro";
 import OrgDataJson from "../components/OrgDataJson.astro";
-import Timeline from "../components/Timeline.astro";
 import Base from "../layouts/Base.astro";
-import { orgs, stackCounts } from "../lib/load";
+import { MAX_COMPARE, SUMMERS } from "../lib/constants";
+import { orgs } from "../lib/load";
+
+const routes = [
+  { href: "/organizations/", title: "Organizations", text: `Search and filter all ${orgs.length} orgs by summer, area, stack and topic.`, keep: true },
+  { href: "/match/", title: "Match me", text: "Pick your stack, interests and track, and see which orgs fit and why." },
+  { href: "/odds/", title: "Odds", text: "How many people applied, and how many got through each round." },
+  { href: "/calendar/", title: "Calendar", text: "How the 2026 rounds ran, so you can plan ahead for 2027." },
+  { href: "/getting-started/", title: "Getting started", text: "What to do before applications open, and how to write a good proposal." },
+  { href: "/compare/", title: "Compare", text: `Put up to ${MAX_COMPARE} orgs side by side and share the link.` },
+];
 ---
 <Base title="SoB Explorer: Summer of Bitcoin organizations, projects and ideas" description={`Search ${orgs.length} Summer of Bitcoin organizations from 2021 to 2026. See past student projects, 2026 ideas and selection odds, and find an org that fits your stack.`}>
+  <script is:inline slot="head">
+    // Sections used to live on this page. Send old links such as /#match and /?stack=Rust to their new pages.
+    (() => {
+      if (location.pathname !== "/") return;
+      const page = { "#explore": "organizations", "#match": "match", "#odds": "odds", "#timeline": "calendar" }[location.hash];
+      const filtered = ["q", "sort", "pick", "summer", "area", "stack", "topic"].some((key) => new URLSearchParams(location.search).has(key));
+      if (page || filtered) location.replace(`/${page ?? "organizations"}/${location.search}`);
+    })();
+  </script>
   <Hero orgs={orgs} />
-  <main id="main">
-    <Explore />
-    <MatchMe stacks={stackCounts.map(([s]) => s)} />
-    <Odds />
-    <Timeline />
-  </main>
+  <main class="band" id="main"><div class="in" id="home">
+    <Banner />
+    <h2>Six summers in one place</h2>
+    <p>{orgs.length} organizations from {SUMMERS.at(-1)} to {SUMMERS[0]}, with what students built and what each team wanted next. Start wherever helps you most.</p>
+    <ul class="routes">
+      {routes.map((r) => <li><a href={r.href} data-orgs-link={r.keep ? "" : undefined}>{r.title}</a><p>{r.text}</p></li>)}
+    </ul>
+  </div></main>
   <OrgDataJson />
   <script src="../scripts/home.ts"></script>
 </Base>

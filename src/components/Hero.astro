@@ -27,10 +27,13 @@ const what = (o: LoadedOrg, y: number) =>
   y === LATEST ? (o.data.ideas2026.length ? plural(o.data.ideas2026.length, "idea") : "took part, no ideas listed") : plural(studentsIn(o.data, y), "project");
 ---
 <header id="top">
-  <Nav search={false} />
+  <Nav />
   <div class="lead">
     <h1>Every Summer of Bitcoin org, block by block</h1>
-    <p>Each summer is a block. Each tile is an organization, sized by its student projects. Pick a tile to see what people built there and what it wanted next.</p>
+    <div>
+      <p>Each summer is a block. Each tile is an organization, sized by its student projects. Pick a tile to see what people built there and what it wanted next.</p>
+      <div class="wrap go"><a class="btn solid" href="/organizations/">Browse organizations</a><a class="btn" href="/match/">Match me</a></div>
+    </div>
   </div>
   <div class="chain" id="chain" tabindex="0" role="region" aria-label="Summers as blocks, newest first">
     <div class="block next">
@@ -39,12 +42,12 @@ const what = (o: LoadedOrg, y: number) =>
         <b>Not mined yet</b>
         <span>{NEXT_OPENING.estimate ? "Dates aren't announced yet. If applications open on 1 February again:" : "Applications open in"}</span>
         <span class="count" data-countdown={NEXT_OPENING.date}>1 February 2027</span>
-        <a class="btn" href="#timeline">See the calendar</a>
+        <a class="btn" href="/calendar/">See the calendar</a>
       </div>
     </div>
     {blocks.map(({ year, tiles, note }) => (
       <div class="block">
-        <button class="bh" data-group="summer" data-value={year} aria-pressed="false" title={`Show only ${year}`}>{year}<span>{note}</span></button>
+        <button class="bh" data-group="summer" data-value={year} aria-pressed="false" title={`Highlight ${year}`}>{year}<span>{note}</span></button>
         <div class="face">
           {tiles.map(({ item: o, x, y, w, h }) => (
             <a
@@ -66,6 +69,9 @@ const what = (o: LoadedOrg, y: number) =>
       {AREA_IDS.map((a) => <button class="chip" data-group="area" data-value={a} aria-pressed="false"><span class="dot" style={`--k:var(--${a})`} />{AREAS[a]}</button>)}
     </div>
     <small>{LATEST} tiles are sized by listed ideas, because projects per org aren't published yet. Unofficial, made by the community.</small>
+  </div>
+  <div class="under" id="picked" hidden>
+    <div class="wrap mid"><b id="picked-count" aria-live="polite"></b><a class="btn solid" href="/organizations/" data-orgs-link>See them</a><button class="btn" id="clear">Clear filters</button></div>
   </div>
   <div class="tip" id="tip" hidden></div>
 </header>

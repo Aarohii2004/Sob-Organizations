@@ -1,11 +1,29 @@
 name: Suggest a feature
 description: Something that would help people find the right org
+title: "[Feature] "
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
-    attributes: { label: What are you trying to do? }
+    attributes:
+      label: What are you trying to do?
+      description: The problem, before the solution
+      placeholder: I want to find orgs that welcome first-time contributors.
     validations: { required: true }
   - type: textarea
     id: idea
-    attributes: { label: What would help? }
+    attributes:
+      label: What would help?
+      placeholder: A filter for orgs with open good first issues.
+    validations: { required: true }
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      placeholder: I open every org's GitHub page and check its issues.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I'd like to work on this

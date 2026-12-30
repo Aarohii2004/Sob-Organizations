@@ -96,6 +96,8 @@ tests/                unit and browser tests
 
 Fixing data is the easiest way to start, because each org is a single JSON file. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Found a mistake or have an idea? [Open an issue](https://github.com/Aarohii2004/Sob-Organizations/issues/new/choose).
+
 ## About the data
 
 Orgs, ideas and project titles come from the official [2026 organizations](https://www.summerofbitcoin.org/organizations) and [past programs](https://www.summerofbitcoin.org/past-programs) pages, read on 30 December 2026.

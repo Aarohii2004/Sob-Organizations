@@ -1,7 +1,7 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-interface Raw { name: string; stack: string[]; topics: string[]; official2026?: string; short: string; in2026: boolean; ideas2026: unknown[]; projects: Record<string, { students: number }[]> }
+interface Raw { name: string; stack: string[]; topics: string[]; official2026?: string; logo?: string; short: string; in2026: boolean; ideas2026: unknown[]; projects: Record<string, { students: number }[]> }
 const dir = "data/organizations";
 const files = readdirSync(dir);
 const data: Raw[] = files.map((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")));
@@ -34,5 +34,12 @@ describe("organization files", () => {
   });
   it("has the 25 orgs of 2026", () => {
     expect(data.filter((o) => o.in2026)).toHaveLength(25);
+  });
+
+  it("has a file for every logo kept on this site", () => {
+    const logos = data.flatMap((o) => (o.logo?.startsWith("/") ? [o.logo] : []));
+    expect(logos.length).toBeGreaterThan(0);
+    for (const logo of logos) expect(existsSync(`public${logo}`), logo).toBe(true);
+    expect(readdirSync("public/logos").map((f) => `/logos/${f}`).sort()).toEqual([...logos].sort());
   });
 });

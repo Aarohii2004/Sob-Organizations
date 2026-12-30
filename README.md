@@ -114,6 +114,10 @@ Orgs, ideas and project titles come from the official [2026 organizations](https
 - Projects are counted from the listed entries. The official year totals differ by one in 2021 (49, listed 50) and 2024 (52, listed 51).
 - Some 2022 entries list several ideas at once. The one that fits the org is kept.
 
+## Built by
+
+[Aarohi](https://github.com/Aarohii2004), [@0xAarohi](https://x.com/0xAarohi) on X.
+
 ## License
 
 The code is under the [MIT License](LICENSE). Organization names, logos and project titles belong to their owners.

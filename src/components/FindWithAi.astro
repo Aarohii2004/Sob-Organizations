@@ -1,0 +1,19 @@
+---
+import { aiPrompt } from "../lib/prompt";
+const origin = Astro.site!.origin;
+---
+<dialog id="ai" aria-labelledby="ai-title">
+  <div class="dh"><div><h2 id="ai-title">Find with AI</h2></div><button class="x" id="ai-close" aria-label="Close">×</button></div>
+  <div class="db">
+    <p>Copy this prompt into ChatGPT, Claude or any assistant you use. It reads this site's data and sends you back a shortlist link.</p>
+    <fieldset class="lv">
+      <legend>Where are you now?</legend>
+      <label><input type="radio" name="level" id="ai-beginner" value="beginner" checked /><span><b>New to Bitcoin</b>I'm learning to code or just starting out.</span></label>
+      <label><input type="radio" name="level" id="ai-experienced" value="experienced" /><span><b>I already code</b>I know a language and have opened pull requests.</span></label>
+    </fieldset>
+    <label class="pl" for="ai-prompt">Prompt</label>
+    <textarea id="ai-prompt" rows="10" spellcheck="false">{aiPrompt("beginner", origin)}</textarea>
+    <div class="wrap"><button class="btn solid" id="ai-copy">Copy prompt</button><a class="btn" href="/api/organizations.json" download="sob-organizations.json">Download the data</a></div>
+    <p class="sm">If your assistant can't open links, download the data and attach it with the prompt.</p>
+  </div>
+</dialog>

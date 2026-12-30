@@ -2,8 +2,9 @@
 import type { LoadedOrg } from "../lib/load";
 const { org } = Astro.props as { org: LoadedOrg };
 const { area, short, logo } = org.data;
+const src = logo && (logo.startsWith("/") ? logo : `https://github.com/${logo}.png?size=112`);
 ---
 <div class:list={["mono", { dk: area === "wallet" }]} style={`--k:var(--${area})`} aria-hidden="true">
   {short}
-  {logo && <img src={`https://github.com/${logo}.png?size=112`} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" />}
+  {src && <img src={src} alt="" width="56" height="56" loading="lazy" referrerpolicy="no-referrer" />}
 </div>

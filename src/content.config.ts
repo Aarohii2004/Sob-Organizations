@@ -16,8 +16,8 @@ const organizations = defineCollection({
     topics: z.array(z.string()).min(1),
     /** "owner/repo", or just "owner" when there is no single main repo. */
     github: z.string().regex(/^[\w.-]+(\/[\w.-]+)?$/).optional(),
-    /** GitHub account whose picture is the project logo. Leave out personal accounts. */
-    logo: z.string().optional(),
+    /** A file in public/logos, such as /logos/kern.webp, or a GitHub account whose picture is the project logo. Leave out personal accounts. */
+    logo: z.string().regex(/^(\/logos\/[a-z0-9-]+\.webp|[A-Za-z0-9-]+)$/).optional(),
     website: z.url().optional(),
     /** The org's own page on summerofbitcoin.org. */
     official2026: z.url().optional(),

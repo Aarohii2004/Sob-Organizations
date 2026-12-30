@@ -17,7 +17,7 @@ const near = orgs.filter((o) => o.data.area === data.area && o.id !== org.id)
   .sort((a, b) => b.summary.summers[0] - a.summary.summers[0] || b.summary.projects - a.summary.projects).slice(0, 6);
 const years = summary.summers.filter((y) => data.projects[y]);
 ---
-<Base title={`${data.name} in Summer of Bitcoin | SoB Explorer`} description={`${data.description} See its Summer of Bitcoin projects and ideas.`}>
+<Base title={`${data.name} in Summer of Bitcoin | SoB Organizations`} description={`${data.description} See its Summer of Bitcoin projects and ideas.`}>
   <header class:list={["ohead", { dk: data.area === "wallet" }]} style={`--k:var(--${data.area})`}>
     <Nav />
     <div class="lead">

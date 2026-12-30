@@ -10,11 +10,19 @@ onPage("body", (body, signal) => {
     button.setAttribute("aria-expanded", String(open));
   });
 
-  // Dropdowns are <details>, so they open without this. It closes them on Escape or a click elsewhere.
+  // Dropdowns are <details>, so they open without this. It closes them on Escape, a click elsewhere, or a link to a
+  // section of the same page, which doesn't load a new header.
   const opened = () => body.querySelector<HTMLDetailsElement>(".drop[open]");
   document.addEventListener("click", (event) => {
     const drop = opened();
-    if (drop && !drop.contains(event.target as Node)) drop.open = false;
+    const target = event.target as Element;
+    if (!drop) return;
+    if (!drop.contains(target)) drop.open = false;
+    else if (target.closest("a")) {
+      drop.open = false;
+      drop.closest(".nav")!.classList.remove("open");
+      button?.setAttribute("aria-expanded", "false");
+    }
   }, { signal });
   document.addEventListener("keydown", (event) => {
     const drop = opened();

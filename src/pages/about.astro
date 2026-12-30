@@ -1,7 +1,7 @@
 ---
 import PageHead from "../components/PageHead.astro";
 import Base from "../layouts/Base.astro";
-import { REPO_URL, RESULTS_2026 } from "../lib/constants";
+import { REPO_URL } from "../lib/constants";
 import { orgs } from "../lib/load";
 const projects = orgs.reduce((n, o) => n + o.summary.projects, 0);
 const ideas = orgs.reduce((n, o) => n + o.data.ideas2026.length, 0);
@@ -20,7 +20,6 @@ const ideas = orgs.reduce((n, o) => n + o.data.ideas2026.length, 0);
       <li>Student names are left out on purpose.</li>
       <li>Projects are counted from the listed entries. The official totals differ by one in 2021 and 2024.</li>
       <li>Some 2022 entries list several ideas at once. This site keeps the one that fits the org.</li>
-      <li>Mostro is in the <a href={RESULTS_2026}>2026 results</a> but not on the official org page, so it has no ideas here.</li>
       <li>Taking part before doesn't mean an org will be back in 2027.</li>
     </ul>
     <h2>Fix something</h2>

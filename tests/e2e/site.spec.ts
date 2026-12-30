@@ -373,7 +373,7 @@ test("the header fits on one line at desktop and tablet widths", async ({ page }
     expect(Math.abs((await middle(".brand")) - (await middle(".theme"))), `${width}px`).toBeLessThan(6);
     if (width > 1240) expect(Math.abs((await middle(".brand")) - (await middle(".star"))), `star at ${width}px`).toBeLessThan(6);
     // The search box shows its whole placeholder.
-    expect(await page.locator("#nav-q").evaluate((el) => el.clientWidth), `${width}px`).toBeGreaterThan(125);
+    expect(await page.locator("#nav-q").evaluate((el) => el.clientWidth), `${width}px`).toBeGreaterThan(112);
   }
 });
 

@@ -21,7 +21,8 @@ test("search narrows the list and the link can be shared", async ({ page }) => {
   await page.reload();
   await expect(page.locator(visibleCards)).toHaveCount(count);
   await page.click("#clear");
-  await expect(page.locator(visibleCards)).toHaveCount(78);
+  await expect(page.locator("#count")).toContainText("78 organizations");
+  await expect(page.locator(visibleCards)).toHaveCount(24);
 });
 
 test("picking a summer on the landing page carries over to the list", async ({ page }) => {
@@ -33,7 +34,8 @@ test("picking a summer on the landing page carries over to the list", async ({ p
   expect(await page.locator(".tile.off").count()).toBeGreaterThan(0);
   await page.click("#picked a");
   await expect(page).toHaveURL(/\/\?summer=2024$/);
-  await expect(page.locator(visibleCards)).toHaveCount(27);
+  await expect(page.locator("#count")).toHaveText("27 of 78 organizations");
+  await expect(page.locator(visibleCards)).toHaveCount(24);
 });
 
 test("long filter groups expand and can be searched", async ({ page }) => {
@@ -334,8 +336,8 @@ test("the filters scroll on their own and stay in view", async ({ page, isMobile
   await expect(page.locator("[data-more='topic']")).toBeInViewport();
   const before = (await panel()).scrolled;
   await page.locator("#grid").hover({ position: { x: 100, y: 100 } });
-  await page.mouse.wheel(0, 3000);
-  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(2000);
+  await page.mouse.wheel(0, 1200);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000);
   await expect.poll(async () => (await panel()).top).toBe(0);
   expect((await panel()).bottom).toBeLessThanOrEqual(900);
   expect((await panel()).scrolled).toBeLessThanOrEqual(before);
@@ -388,6 +390,35 @@ test("the list uses the whole window on a wide screen", async ({ page }) => {
     expect(left).toBeLessThan(45);
     expect(await page.evaluate(() => document.documentElement.clientWidth) - row.at(-1)!.right).toBeLessThan(45);
   }
+});
+
+test("load more opens the rest, and Back returns to the same spot", async ({ page }) => {
+  await page.goto("/");
+  const load = page.locator("#load"), cards = page.locator(visibleCards);
+  await expect(cards).toHaveCount(24);
+  await expect(load).toHaveText("Load more (54 remaining)");
+  await load.click();
+  await expect(cards).toHaveCount(48);
+  await expect(load).toHaveText("Load more (30 remaining)");
+  await expect(cards.nth(24).locator(".ct a")).toBeFocused();
+  const card = cards.nth(40).locator(".ct a");
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
+  const before = await page.evaluate(() => scrollY);
+  expect(before).toBeGreaterThan(1000);
+  await card.click();
+  await expect(page).toHaveURL(/organizations\/[a-z0-9-]+\/$/);
+  await page.goBack();
+  await expect(cards).toHaveCount(48);
+  await expect.poll(() => page.evaluate((y) => Math.abs(scrollY - y), before)).toBeLessThan(60);
+  await load.click();
+  await load.click();
+  await expect(cards).toHaveCount(78);
+  await expect(load).toBeHidden();
+  await page.selectOption("#sort", "name");
+  await expect(cards).toHaveCount(24);
+  await page.fill("#q", "fuzz");
+  await expect(load).toBeHidden();
 });
 
 test("cards in a row line up", async ({ page }) => {

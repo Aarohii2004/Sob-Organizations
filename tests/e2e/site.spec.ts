@@ -290,6 +290,16 @@ test("arrows move through the summers with a mouse", async ({ page, isMobile }) 
   await expect(older).toBeVisible();
 });
 
+test("Star opens GitHub in a new tab", async ({ page, context }) => {
+  await context.route("https://github.com/**", (route) => route.fulfill({ body: "GitHub" }));
+  await page.goto("/");
+  const menu = page.locator("[data-menu]");
+  if (await menu.isVisible()) await menu.click();
+  const [tab] = await Promise.all([context.waitForEvent("page"), page.locator(".star").click()]);
+  await expect(tab).toHaveURL(/^https:\/\/github\.com\/Aarohii2004\/Sob-Organizations/);
+  await expect(page).toHaveURL("/");
+});
+
 test("the theme stays when you change page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/landing/");

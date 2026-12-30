@@ -7,20 +7,26 @@ const { search = true } = Astro.props as { search?: boolean };
 type Link = { href: string; text: string; list?: "compare" | "saved" };
 type Group = { text: string; links: Link[] };
 const items: (Link | Group)[] = [
+  { text: "About", links: [
+    { href: "/", text: "Home" },
+    { href: "/about/", text: "About the Data" },
+    { href: "/api/", text: "Data API" },
+    { href: "/privacy/", text: "Privacy" },
+    { href: "/contact/", text: "Contact" },
+  ] },
+  { text: "How it works", links: [
+    { href: "/getting-started/#rounds", text: "Program Structure" },
+    { href: "/calendar/", text: "Timeline" },
+    { href: "/getting-started/", text: "Getting Started" },
+    { href: "/getting-started/#proposal", text: "Proposal Tips" },
+    { href: "/organizations/?summer=2026", text: "2026 Orgs" },
+    { href: "/odds/", text: "Selection Odds" },
+    { href: "https://guide.summerofbitcoin.org", text: "Student Guide ↗" },
+  ] },
   { href: "/organizations/", text: "Organizations" },
   { href: "/match/", text: "Match me" },
-  { text: "How it works", links: [
-    { href: "/getting-started/", text: "Get started" },
-    { href: "/calendar/", text: "Calendar" },
-    { href: "/odds/", text: "Odds" },
-  ] },
   { href: "/compare/", text: "Compare", list: "compare" },
   { href: "/shortlist/", text: "Shortlist", list: "saved" },
-  { text: "About", links: [
-    { href: "/about/", text: "About this site" },
-    { href: "/contact/", text: "Contact" },
-    { href: "/api/", text: "Data API" },
-  ] },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 /** "page" on the link's own page, "true" on pages below it, such as one org. */
@@ -35,7 +41,7 @@ const current = (href: string) => (path === href ? "page" : path.startsWith(href
   {items.map((item) => "links" in item ? (
     <details class="to drop" name="nav">
       <summary>{item.text}<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
-      <div>{item.links.map(({ href, text }) => <a href={href} aria-current={current(href)}>{text}</a>)}</div>
+      <div>{item.links.map(({ href, text }) => <a href={href} aria-current={href === "/" ? undefined : current(href)}>{text}</a>)}</div>
     </details>
   ) : (
     <a class="to" href={item.href} aria-current={current(item.href)} data-orgs-link={item.href === "/organizations/" ? "" : undefined}>{item.text}{item.list && <>&nbsp;(<span data-count-of={item.list}>0</span>)</>}</a>

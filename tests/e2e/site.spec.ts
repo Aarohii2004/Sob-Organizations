@@ -321,6 +321,30 @@ test("the star button still works when GitHub doesn't answer", async ({ page }) 
   await expect(page.locator(".star")).toHaveAttribute("href", /Sob-Organizations/);
 });
 
+test("the filters scroll on their own and stay in view", async ({ page, isMobile }) => {
+  test.skip(isMobile, "The filters fold away on a phone.");
+  await page.goto("/");
+  const fil = page.locator("#fil");
+  const panel = () => fil.evaluate((el) => ({ top: Math.round(el.getBoundingClientRect().top), bottom: Math.round(el.getBoundingClientRect().bottom), scrolled: el.scrollTop, end: el.scrollHeight - el.clientHeight }));
+  expect((await panel()).bottom).toBeLessThanOrEqual(900);
+  await fil.hover();
+  for (let i = 0; i < 12; i++) await page.mouse.wheel(0, 600);
+  await expect.poll(async () => { const { scrolled, end } = await panel(); return end - scrolled; }).toBeLessThan(3);
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator("[data-more='topic']")).toBeInViewport();
+  const before = (await panel()).scrolled;
+  await page.locator("#grid").hover({ position: { x: 100, y: 100 } });
+  await page.mouse.wheel(0, 3000);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(2000);
+  await expect.poll(async () => (await panel()).top).toBe(0);
+  expect((await panel()).bottom).toBeLessThanOrEqual(900);
+  expect((await panel()).scrolled).toBeLessThanOrEqual(before);
+  await page.locator("[data-group='area'][data-value='mining']").click();
+  await expect(page.locator(visibleCards)).toHaveCount(5);
+  await expect(page.locator(visibleCards).first()).toBeInViewport();
+  await expect(page.locator("#count")).toBeInViewport();
+});
+
 test("the theme stays when you change page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/landing/");
@@ -342,11 +366,12 @@ for (const [from, to] of [
 }
 
 test("the header fits on one line at desktop and tablet widths", async ({ page }) => {
-  for (const width of [820, 1240, 1241, 1280, 1380, 1381, 1920]) {
+  for (const width of [820, 1240, 1241, 1280, 1380, 1381, 1440, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/organizations/bdk/");
     const middle = (selector: string) => page.locator(selector).evaluate((el) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); });
     expect(Math.abs((await middle(".brand")) - (await middle(".theme"))), `${width}px`).toBeLessThan(6);
+    if (width > 1240) expect(Math.abs((await middle(".brand")) - (await middle(".star"))), `star at ${width}px`).toBeLessThan(6);
     // The search box shows its whole placeholder.
     expect(await page.locator("#nav-q").evaluate((el) => el.clientWidth), `${width}px`).toBeGreaterThan(125);
   }

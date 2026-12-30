@@ -27,8 +27,21 @@ document.addEventListener("click", (event) => {
   chosen = root.dataset.theme === "dark" ? "light" : "dark";
   // Storage can be blocked. The choice then lasts until the page closes.
   try { localStorage.setItem(KEY, chosen); } catch { /* keep in memory */ }
-  apply();
+  fade();
 });
+
+/** Fades the page into the new theme while the sun or moon turns into place. */
+function fade() {
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+  const change = document.startViewTransition(() => {
+    apply();
+    for (const icon of document.querySelectorAll("[data-theme-switch] svg")) {
+      icon.animate([{ transform: "rotate(-90deg) scale(.5)" }, { transform: "none" }], { duration: 350, easing: "ease-out" });
+    }
+  });
+  // A page change or a second click can cut the fade short. The theme is still applied.
+  change.ready.catch(() => {});
+}
 
 // Follow the device until someone chooses, and keep other tabs and restored pages in step.
 system.addEventListener("change", apply);

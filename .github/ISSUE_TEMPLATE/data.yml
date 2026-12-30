@@ -1,0 +1,16 @@
+name: Fix or add data
+description: Something about an organization, project or idea is wrong or missing
+labels: [data]
+body:
+  - type: input
+    id: org
+    attributes: { label: Organization }
+    validations: { required: true }
+  - type: textarea
+    id: change
+    attributes: { label: What should change? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source, description: A link that shows the correct information }
+    validations: { required: true }

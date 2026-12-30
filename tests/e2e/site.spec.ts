@@ -250,6 +250,28 @@ test("match me remembers your picks", async ({ page }) => {
   await expect(page.locator("[data-value='designer']")).toHaveAttribute("aria-pressed", "true");
 });
 
+test("switching the theme fades, unless reduced motion is on", async ({ page }) => {
+  await page.addInitScript(() => {
+    const start = document.startViewTransition.bind(document);
+    (window as unknown as { fades: number }).fades = 0;
+    document.startViewTransition = (update) => { (window as unknown as { fades: number }).fades++; return start(update); };
+  });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  const html = page.locator("html");
+  const fades = () => page.evaluate(() => (window as unknown as { fades: number }).fades);
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.locator(".theme").click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  expect(await fades()).toBe(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.locator(".theme").click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  expect(await fades()).toBe(1);
+  expect(errors).toEqual([]);
+});
+
 test("the theme stays when you change page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");

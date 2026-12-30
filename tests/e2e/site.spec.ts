@@ -14,14 +14,14 @@ const openFilters = (page: Page) =>
 test("search narrows the list and the link can be shared", async ({ page }) => {
   await page.goto("/");
   await page.fill("#q", "fuzz");
-  await expect(page.locator("#count")).toContainText("of 79");
+  await expect(page.locator("#count")).toContainText("of 78");
   const count = await page.locator(visibleCards).count();
   expect(count).toBeGreaterThan(0);
   await expect(page).toHaveURL(/q=fuzz/);
   await page.reload();
   await expect(page.locator(visibleCards)).toHaveCount(count);
   await page.click("#clear");
-  await expect(page.locator(visibleCards)).toHaveCount(79);
+  await expect(page.locator(visibleCards)).toHaveCount(78);
 });
 
 test("picking a summer on the landing page carries over to the list", async ({ page }) => {
@@ -29,7 +29,7 @@ test("picking a summer on the landing page carries over to the list", async ({ p
   await expect(page.locator("#picked")).toBeHidden();
   await page.locator(".bh[data-value='2024']").click();
   await expect(page.locator(".bh[data-value='2024']")).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator("#picked-count")).toHaveText("27 of 79 organizations");
+  await expect(page.locator("#picked-count")).toHaveText("27 of 78 organizations");
   expect(await page.locator(".tile.off").count()).toBeGreaterThan(0);
   await page.click("#picked a");
   await expect(page).toHaveURL(/\/\?summer=2024$/);
@@ -176,7 +176,7 @@ test("dropdown links reach a section or a filtered list", async ({ page }) => {
   await expect(page.locator(".drop[open]")).toHaveCount(0);
   await visit(page, /^2026 Orgs/);
   await expect(page).toHaveURL("/?summer=2026");
-  await expect(page.locator("#count")).toContainText("of 79");
+  await expect(page.locator("#count")).toContainText("of 78");
 });
 
 test("header links change page without a reload and show where you are", async ({ page }) => {
@@ -200,7 +200,7 @@ test("filters survive leaving the page, Back, Forward and a refresh", async ({ p
   await page.goto("/");
   await page.fill("#q", "wallet");
   await page.selectOption("#sort", "name");
-  await expect(page.locator("#count")).toContainText("of 79");
+  await expect(page.locator("#count")).toContainText("of 78");
   const count = await page.locator(visibleCards).count();
   await page.locator(`${visibleCards} .ct a`).first().click();
   await expect(page).toHaveURL(/organizations\/[a-z0-9-]+\/$/);
@@ -397,11 +397,11 @@ test("the countdown runs", async ({ page }) => {
 
 test("the API lists every org", async ({ request }) => {
   const orgs = await (await request.get("/api/organizations.json")).json();
-  expect(orgs).toHaveLength(79);
+  expect(orgs).toHaveLength(78);
   expect(orgs.find((o: { id: string }) => o.id === "bdk").stack).toContain("Rust");
 });
 
-for (const path of ["/", "/landing/", "/match/", "/odds/", "/calendar/", "/organizations/seedsigner/", "/organizations/mostro/", "/compare/?orgs=bdk,ldk,jam", "/shortlist/?orgs=bdk", "/technology/rust/", "/api/", "/about/", "/getting-started/", "/privacy/", "/contact/"]) {
+for (const path of ["/", "/landing/", "/match/", "/odds/", "/calendar/", "/organizations/seedsigner/", "/compare/?orgs=bdk,ldk,jam", "/shortlist/?orgs=bdk", "/technology/rust/", "/api/", "/about/", "/getting-started/", "/privacy/", "/contact/"]) {
   test(`${path} never scrolls sideways`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();

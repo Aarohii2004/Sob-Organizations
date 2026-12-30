@@ -32,7 +32,7 @@ describe("organization files", () => {
   it.each([["2021", 50], ["2022", 72], ["2023", 36], ["2024", 51], ["2025", 66]])("adds up for %s", (year, total) => {
     expect(data.flatMap((o) => o.projects[year] ?? []).reduce((n, p) => n + p.students, 0)).toBe(total);
   });
-  it("has the 26 orgs of 2026", () => {
-    expect(data.filter((o) => o.in2026)).toHaveLength(26);
+  it("has the 25 orgs of 2026", () => {
+    expect(data.filter((o) => o.in2026)).toHaveLength(25);
   });
 });

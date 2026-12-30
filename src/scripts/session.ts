@@ -16,5 +16,5 @@ export function remember(name: Name, value: string) {
 /** Links marked data-orgs-link go back to the list with the filters you had. */
 export function paintOrgLinks() {
   const query = recall("filters");
-  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-orgs-link]")) a.href = `/organizations/${query ? `?${query}` : ""}`;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("a[data-orgs-link]")) a.href = `/${query ? `?${query}` : ""}`;
 }

@@ -21,7 +21,7 @@ const years = summary.summers.filter((y) => data.projects[y]);
   <header class:list={["ohead", { dk: data.area === "wallet" }]} style={`--k:var(--${data.area})`}>
     <Nav />
     <div class="lead">
-      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/organizations/?area=${data.area}`}>{AREAS[data.area]}</a> / <span aria-current="page">{data.name}</span></nav>
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/?area=${data.area}`}>{AREAS[data.area]}</a> / <span aria-current="page">{data.name}</span></nav>
       <div class="ttl"><Mono org={org} /><h1>{data.name}</h1></div>
       <p>{data.description}</p>
       <div class="wrap">
@@ -67,9 +67,9 @@ const years = summary.summers.filter((y) => data.projects[y]);
         </div>
         {data.chat && !data.chat.url && <p style="margin:-12px 0 28px">Talk to them: {data.chat.label}</p>}
         <h2>Stack</h2>
-        <div class="wrap">{data.stack.map((s) => s === "Design" ? <a class="tag" href="/organizations/?pick=design">Design</a> : <a class="tag" href={technologyUrl(s)}>{s}</a>)}</div>
+        <div class="wrap">{data.stack.map((s) => s === "Design" ? <a class="tag" href="/?pick=design">Design</a> : <a class="tag" href={technologyUrl(s)}>{s}</a>)}</div>
         <h2>Topics</h2>
-        <div class="wrap">{data.topics.map((t) => <a class="tag" href={`/organizations/?topic=${encodeURIComponent(t)}`}>{t}</a>)}</div>
+        <div class="wrap">{data.topics.map((t) => <a class="tag" href={`/?topic=${encodeURIComponent(t)}`}>{t}</a>)}</div>
         <h2>More in {AREAS[data.area]}</h2>
         <div class="wrap">{near.map((o) => <a class="tag" href={`/organizations/${o.id}/`}>{o.data.name}</a>)}</div>
         <p><a href={`${REPO_URL}/edit/master/data/organizations/${org.id}.json`}>Edit this data on GitHub</a></p>

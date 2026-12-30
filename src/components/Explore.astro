@@ -60,6 +60,7 @@ const groups: { id: Group; title: string; options: { value: string; label: strin
         <div class="stat"><b id="count" aria-live="polite">{orgs.length} organizations since 2021</b><button id="clear" hidden>Clear filters</button></div>
         <div class="grid" id="grid">{ordered.map((org) => <OrgCard org={org} />)}</div>
         <div class="none" id="none" hidden>Nothing matches all of these. Remove a filter or try a shorter search.</div>
+        <div class="load"><button class="btn" id="load" type="button" hidden>Load more</button></div>
         <div id="tray" hidden></div>
       </div>
     </div>

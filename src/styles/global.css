@@ -207,6 +207,11 @@ dialog::backdrop{background:#22140acc}
 .phead{background:var(--sun);color:var(--on)}
 .phead .lead{grid-template-columns:minmax(0,1fr);gap:12px;padding-bottom:36px}
 .phead .lead p{font-size:19px}
+.phead.plain{background:none;color:inherit}
+.plain .topbar{border-bottom:1px solid var(--line)}
+.plain .lead{padding-top:28px;padding-bottom:0}
+.plain h1{font-size:26px;font-style:normal;line-height:1.2;letter-spacing:0}
+.plain+main .band{padding-top:16px}
 .phead a,.ohead a{text-decoration-color:currentColor}
 .sub{margin:48px 0 16px;font-size:26px}
 .sm{margin-top:10px;font-size:14px;color:var(--soft)}

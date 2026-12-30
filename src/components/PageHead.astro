@@ -1,9 +1,10 @@
 ---
 import Nav from "./Nav.astro";
 /** Header for every page except the landing page and org pages. */
-const { title, crumb, search } = Astro.props as { title: string; crumb?: string; search?: boolean };
+/** `plain` drops the orange band and keeps a small title. */
+const { title, crumb, search, plain } = Astro.props as { title: string; crumb?: string; search?: boolean; plain?: boolean };
 ---
-<header class="phead">
+<header class:list={["phead", { plain }]}>
   <Nav search={search} />
   <div class="lead">
     {Astro.url.pathname !== "/" && <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{crumb ?? title}</span></nav>}

@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/api/organizations.json", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}

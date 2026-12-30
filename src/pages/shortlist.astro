@@ -1,0 +1,23 @@
+---
+import OrgCard from "../components/OrgCard.astro";
+import OrgDataJson from "../components/OrgDataJson.astro";
+import PageHead from "../components/PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { orgs } from "../lib/load";
+---
+<Base title="Your shortlist | SoB Explorer" description="The Summer of Bitcoin organizations you saved. Share the list with a link or compare them side by side." noindex>
+  <PageHead title="Your shortlist" crumb="Shortlist"><p id="lead">Orgs you saved stay in this browser. Copy a link to share them.</p></PageHead>
+  <main class="band" id="main"><div class="in">
+    <div class="bar">
+      <button class="btn solid" id="save-all" hidden>Add these to my shortlist</button>
+      <button class="btn solid" id="share">Copy share link</button>
+      <button class="btn" id="compare-all">Compare these</button>
+      <a class="btn" id="mine" href="/shortlist/" hidden>See my shortlist</a>
+      <button class="btn" id="clear">Clear</button>
+    </div>
+    <div class="none" id="empty">Your shortlist is empty. <a href="/#explore">Browse the orgs</a> and use Shortlist on any card.</div>
+    <div class="grid" id="grid">{orgs.map((org) => <div hidden data-slot={org.id}><OrgCard org={org} /></div>)}</div>
+  </div></main>
+  <OrgDataJson />
+  <script src="../scripts/shortlist.ts"></script>
+</Base>

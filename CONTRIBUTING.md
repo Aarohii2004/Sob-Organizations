@@ -18,7 +18,7 @@ Thanks for helping. Small pull requests are welcome, and you don't need to ask b
 | `stack` | Languages and tools. Add `Design` if it takes designers |
 | `topics` | A few lowercase subjects. Reuse tags that already exist |
 | `github` | `owner/repo`, or `owner` if there is no single main repo |
-| `logo` | GitHub account whose picture is the project logo. Leave it out for personal accounts |
+| `logo` | GitHub account whose picture is the project logo, or a 160 by 160 file such as `/logos/kern.webp`, saved in `public/logos/`. Use only the project's own logo, never a personal photo |
 | `website`, `chat`, `official2026` | Optional links |
 | `in2026` | Did it take part in 2026? |
 | `ideas2026` | Published ideas, each with a `track` and a one-line summary in your own words |

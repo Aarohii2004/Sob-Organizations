@@ -270,8 +270,8 @@ textarea{display:block;width:100%;padding:14px;border:1.5px solid var(--line);bo
 .go{margin-top:18px}
 .mid{align-items:center;gap:8px 14px}
 .routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:28px 0 0;padding:0;list-style:none}
-.routes li{position:relative;padding:20px;border:1px solid var(--line);border-top:6px solid var(--sun);border-radius:10px}
-.routes li:hover{border-color:var(--ink);border-top-color:var(--sun)}
+.routes li{position:relative;padding:20px;border:1px solid var(--line);border-radius:10px}
+.routes li:hover{border-color:var(--ink)}
 .routes a{font-weight:700;font-size:20px;text-decoration:none}
 .routes a::after{content:"";position:absolute;inset:0}
 .routes p{margin-top:6px;color:var(--soft)}

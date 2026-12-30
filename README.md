@@ -10,7 +10,10 @@
   [![License: MIT](https://img.shields.io/badge/license-MIT-f7931a)](LICENSE)
 </div>
 
-![The home page: search and filters next to cards for each organization](docs/preview.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/preview-dark.png">
+  <img src="docs/preview.png" alt="The home page: search and filters next to cards for each organization">
+</picture>
 
 Summer of Bitcoin lists its organizations and past projects on separate pages for each year. SoB Organizations puts six summers in one place: 78 organizations, 275 student projects and 67 ideas from 2026.
 

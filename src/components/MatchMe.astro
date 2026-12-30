@@ -9,13 +9,11 @@ const groups = [
 ---
 <section class="band" id="match">
   <div class="in">
-    <h2>Match me with an org</h2>
-    <p>Pick what you write and what you care about. Orgs rank higher when the stack and area fit, when they took part in 2026, and when they keep coming back.</p>
     <div class="mm">
       <div>
         {groups.map((g) => (
           <>
-            <h3 id={`m-${g.id}`}>{g.title}</h3>
+            <h2 id={`m-${g.id}`}>{g.title}</h2>
             <div class="wrap" role="group" aria-labelledby={`m-${g.id}`}>
               {g.options.map(([value, label]) => <button class="chip" data-wish={g.id} data-value={value} aria-pressed="false">{label}</button>)}
             </div>

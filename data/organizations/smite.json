@@ -14,6 +14,7 @@
     "Lightning node"
   ],
   "github": "morehouse/smite",
+  "logo": "/logos/smite.webp",
   "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rechPrxYorYuYZikK",
   "chat": {
     "label": "#lightning-network on the Summer of Bitcoin Discord"

@@ -12,6 +12,7 @@
     "testing"
   ],
   "github": "bitcoin-core/secp256k1",
+  "logo": "/logos/libsecp256k1.webp",
   "in2026": false,
   "ideas2026": [],
   "projects": {

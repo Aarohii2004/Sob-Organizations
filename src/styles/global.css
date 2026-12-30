@@ -37,8 +37,8 @@ button{cursor:pointer}
 .drop summary{gap:8px;cursor:pointer;list-style:none}
 .drop summary::-webkit-details-marker{display:none}
 .drop[open] summary svg{transform:rotate(180deg)}
-.drop div{position:absolute;top:100%;left:-16px;display:grid;min-width:190px;padding:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-shadow:0 10px 24px #0003}
-.drop div a{padding:0 16px}
+.drop div{position:absolute;top:100%;left:-16px;display:grid;min-width:174px;padding:6px 0;border:1px solid light-dark(transparent,#3d3029);border-radius:8px;background:var(--bg);box-shadow:0 8px 24px #0000001f}
+.drop div a{min-height:34px;padding:0 16px;text-transform:none}
 .drop div a:hover{background:var(--panel)}
 .nav .star,.menu{gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:8px;background:var(--sun);color:var(--on)}
 .nav .star:hover{text-decoration:none;background:#ffa63d}
@@ -286,6 +286,7 @@ textarea{display:block;width:100%;padding:14px;border:1.5px solid var(--line);bo
 :root[data-theme] .nav:not(.open) .to{display:none}
 .nav .to{order:2;width:100%}
 .drop summary{width:100%;justify-content:space-between}
+.drop div a{min-height:44px}
 .drop div{position:static;padding:0 0 8px;border:0;box-shadow:none}
 .nav .star{justify-content:center;margin-top:8px}
 }

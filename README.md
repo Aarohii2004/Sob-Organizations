@@ -12,7 +12,7 @@
 
 ![The home page: search and filters next to cards for each organization](docs/preview.png)
 
-Summer of Bitcoin lists its organizations and past projects on separate pages for each year. SoB Explorer puts six summers in one place: 79 organizations, 275 student projects and 67 ideas from 2026.
+Summer of Bitcoin lists its organizations and past projects on separate pages for each year. SoB Explorer puts six summers in one place: 78 organizations, 275 student projects and 67 ideas from 2026.
 
 This is an independent community project. It is not run or endorsed by Summer of Bitcoin.
 

@@ -119,6 +119,22 @@ test("search on another page goes to the results", async ({ page }) => {
   await expect(page.locator("#q")).toHaveValue("mining");
 });
 
+test("the theme follows the device until you choose", async ({ page }) => {
+  const background = (color: string) => expect(page.locator("body")).toHaveCSS("background-color", color);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await background("rgb(23, 16, 12)");
+  await page.emulateMedia({ colorScheme: "light" });
+  await background("rgb(255, 255, 255)");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await background("rgb(23, 16, 12)");
+  await page.goto("/organizations/bdk/");
+  await background("rgb(23, 16, 12)");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await page.reload();
+  await background("rgb(255, 255, 255)");
+});
+
 test("the countdown runs", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".ban .count")).toHaveText(/^\d+d \d\dh \d\dm \d\ds$|official/);

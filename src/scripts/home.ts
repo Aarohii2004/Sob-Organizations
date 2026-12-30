@@ -4,7 +4,7 @@ import { onPage } from "./lifecycle";
 import { recall, remember } from "./session";
 
 /** The blocks. Picking a summer or area dims the other tiles, and the same filters open on the organizations page. */
-onPage("#chain", (chain) => {
+onPage("#chain", (chain, signal) => {
   const { orgs } = orgData();
   const $ = (id: string) => document.getElementById(id)!;
   const tiles = chain.querySelectorAll<HTMLElement>(".tile");
@@ -41,4 +41,19 @@ onPage("#chain", (chain) => {
 
   if (innerWidth < 900) chain.scrollLeft = chain.querySelector<HTMLElement>(".next")!.offsetWidth + 18;
   render();
+
+  // The strip has no scroll bar, so a mouse needs these. Each one hides when there is nothing more on its side.
+  const turns = document.querySelectorAll<HTMLElement>("[data-turn]");
+  const showTurns = () => {
+    const end = chain.scrollWidth - chain.clientWidth;
+    for (const t of turns) t.hidden = t.dataset.turn === "1" ? chain.scrollLeft >= end - 4 : chain.scrollLeft <= 4;
+  };
+  for (const t of turns) t.addEventListener("click", () => {
+    const step = chain.querySelector<HTMLElement>(".block")!.offsetWidth + 34;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    chain.scrollBy({ left: step * Number(t.dataset.turn), behavior: calm ? "auto" : "smooth" });
+  });
+  chain.addEventListener("scroll", showTurns, { passive: true });
+  addEventListener("resize", showTurns, { signal });
+  showTurns();
 });

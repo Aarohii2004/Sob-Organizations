@@ -35,6 +35,7 @@ const what = (o: LoadedOrg, y: number) =>
       <div class="wrap go"><a class="btn solid" href="/organizations/">Browse organizations</a><a class="btn" href="/match/">Match me</a></div>
     </div>
   </div>
+  <div class="strip">
   <div class="chain" id="chain" tabindex="0" role="region" aria-label="Summers as blocks, newest first">
     <div class="block next">
       <div class="bh">{LATEST + 1}</div>
@@ -63,6 +64,9 @@ const what = (o: LoadedOrg, y: number) =>
         </div>
       </div>
     ))}
+  </div>
+    <button class="turn" type="button" data-turn="-1" tabindex="-1" aria-label="Newer summers" hidden><svg viewBox="0 0 12 20" width="10" height="17" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="3" /></svg></button>
+    <button class="turn" type="button" data-turn="1" tabindex="-1" aria-label="Older summers" hidden><svg viewBox="0 0 12 20" width="10" height="17" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" /></svg></button>
   </div>
   <div class="under">
     <div class="wrap">

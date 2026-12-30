@@ -28,6 +28,6 @@ export const topicCounts = ranked((o) => o.data.topics);
 export const technologies = stackCounts.filter(([, n]) => n > 2).map(([name]) => ({ name, slug: slug(name) }));
 export const technologyUrl = (name: string) => {
   const page = technologies.find((t) => t.name === name);
-  return page ? `/technology/${page.slug}/` : `/?stack=${encodeURIComponent(name)}#explore`;
+  return page ? `/technology/${page.slug}/` : `/organizations/?stack=${encodeURIComponent(name)}`;
 };
 export type LoadedOrg = (typeof orgs)[number];

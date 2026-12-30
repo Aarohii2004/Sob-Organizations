@@ -15,7 +15,7 @@ import { orgs } from "../lib/load";
       <a class="btn" id="mine" href="/shortlist/" hidden>See my shortlist</a>
       <button class="btn" id="clear">Clear</button>
     </div>
-    <div class="none" id="empty">Your shortlist is empty. <a href="/#explore">Browse the orgs</a> and use Shortlist on any card.</div>
+    <div class="none" id="empty">Your shortlist is empty. <a href="/organizations/" data-orgs-link>Browse the orgs</a> and use Shortlist on any card.</div>
     <div class="grid" id="grid">{orgs.map((org) => <div hidden data-slot={org.id}><OrgCard org={org} /></div>)}</div>
   </div></main>
   <OrgDataJson />

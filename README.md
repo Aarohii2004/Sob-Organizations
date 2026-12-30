@@ -27,6 +27,7 @@ This is an independent community project. It is not run or endorsed by Summer of
 - **Technology pages**, such as every org that uses Rust
 - **Countdown** to the next application window, marked as an estimate until dates are announced
 - **Getting started** guide for new contributors
+- **Light and dark mode**, following your device until you choose
 - **Match me:** pick your stack, interests and track, and get orgs with the reasons they fit
 - **Odds and calendar** from the program's published numbers
 - **Open data** at `/api/organizations.json`, with docs at `/api/`
@@ -55,14 +56,15 @@ Open http://localhost:4321.
 
 ## How it is built
 
-[Astro](https://astro.build) renders every page to static HTML, and a small TypeScript file adds filtering, comparing and matching.
+[Astro](https://astro.build) renders every page to static HTML, and small TypeScript files add filtering, comparing and matching. Each page loads only its own. Astro's client router changes pages without a full reload, so page code starts through `onPage` in `src/scripts/lifecycle.ts`.
 
 ```
 data/organizations/   one JSON file per org, checked on every build
 src/lib/              filters, matching and the treemap, all unit tested
-src/components/       page sections
-src/pages/            home, org, technology, compare, shortlist, API and info pages
-src/scripts/          browser code, one file per page plus shared lists
+src/components/       page sections and shared parts
+src/layouts/          the shell around every page
+src/pages/            one file per route, such as match.astro for /match/
+src/scripts/          browser code, one file per page plus shared state
 tests/                unit and browser tests
 ```
 

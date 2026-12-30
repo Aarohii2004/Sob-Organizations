@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Organizations, Match me, Odds and Calendar are now pages of their own. Old links such as `/#match` and `/?stack=Rust` still work
+- A shorter home page that points to each page
+- Pages change without a full reload, and the header shows where you are
+- Filters and Match me picks are kept as you move around
+- A menu on phones and tablets
+- Cards in a row line up
 - Light and dark switch in the header. It follows your device until you choose
 
 ## 1.1.0

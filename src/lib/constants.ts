@@ -41,3 +41,6 @@ export const PROGRAM: { year: number; applicants: number; selected: number; appr
 ];
 
 export const FUNNEL_2026: [string, number][] = [["Applied", 3272], ["Challenge", 992], ["Proposal", 295], ["Selected", 50]];
+
+/** The official post that names the orgs and counts for 2026. */
+export const RESULTS_2026 = "https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/";

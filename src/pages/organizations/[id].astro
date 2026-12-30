@@ -3,7 +3,7 @@ import Nav from "../../components/Nav.astro";
 import Mono from "../../components/Mono.astro";
 import ProjectsChart from "../../components/ProjectsChart.astro";
 import Base from "../../layouts/Base.astro";
-import { AREAS, REPO_URL, officialYearUrl } from "../../lib/constants";
+import { AREAS, REPO_URL, RESULTS_2026, officialYearUrl } from "../../lib/constants";
 import { orgs, technologyUrl, type LoadedOrg } from "../../lib/load";
 import { plural } from "../../lib/orgs";
 
@@ -47,7 +47,9 @@ const years = summary.summers.filter((y) => data.projects[y]);
           <h2>Ideas for 2026</h2>
           {data.ideas2026.length > 0 ? (
             <ul class="li">{data.ideas2026.map((i) => <li><b>{i.title}</b>{i.summary} <small>{i.track === "designer" ? "Designer" : "Developer"}</small></li>)}</ul>
-          ) : <p>{data.in2026 ? "It was in the 2026 results but had no ideas on the official org page." : `It did not take part in 2026. Its last summer was ${summary.summers[0]}.`}</p>}
+          ) : data.in2026
+            ? <p>{data.name} is in the <a href={RESULTS_2026}>official 2026 results</a>, but the official org page lists no ideas for it.</p>
+            : <p>{`It did not take part in 2026. Its last summer was ${summary.summers[0]}.`}</p>}
         </section>
         <section>
           <h2>{summary.projects ? `${plural(summary.projects, "student project")} so far` : "Past projects"}</h2>

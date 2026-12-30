@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => { throw error; });
@@ -7,11 +7,11 @@ test.beforeEach(async ({ page }) => {
 });
 
 const visibleCards = ".card:not([hidden])";
-const openFilters = (page: import("@playwright/test").Page) =>
+const openFilters = (page: Page) =>
   page.evaluate(() => { document.querySelector<HTMLDetailsElement>("#fil")!.open = true; });
 
 test("search narrows the list and the link can be shared", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/organizations/");
   await page.fill("#q", "fuzz");
   await expect(page.locator("#count")).toContainText("of 79");
   const count = await page.locator(visibleCards).count();
@@ -23,15 +23,20 @@ test("search narrows the list and the link can be shared", async ({ page }) => {
   await expect(page.locator(visibleCards)).toHaveCount(79);
 });
 
-test("a block heading filters by summer", async ({ page }) => {
+test("picking a summer on the home page carries over to the list", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#picked")).toBeHidden();
   await page.locator(".bh[data-value='2024']").click();
-  await expect(page.locator(visibleCards)).toHaveCount(27);
   await expect(page.locator(".bh[data-value='2024']")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#picked-count")).toHaveText("27 of 79 organizations");
+  expect(await page.locator(".tile.off").count()).toBeGreaterThan(0);
+  await page.click("#picked a");
+  await expect(page).toHaveURL(/\/organizations\/\?summer=2024$/);
+  await expect(page.locator(visibleCards)).toHaveCount(27);
 });
 
 test("long filter groups expand and can be searched", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/organizations/");
   await openFilters(page);
   const topics = page.locator("[data-filter='topic'] label:visible");
   await expect(topics).toHaveCount(8);
@@ -52,7 +57,7 @@ test("a tile opens the org page", async ({ page }) => {
 });
 
 test("compare follows you across pages and can be shared", async ({ page, browser }) => {
-  await page.goto("/");
+  await page.goto("/organizations/");
   await page.click("[data-compare='bdk']");
   await page.goto("/organizations/ldk/");
   await page.click("[data-compare='ldk']");
@@ -76,7 +81,7 @@ test("compare stops at six orgs", async ({ page }) => {
 });
 
 test("the shortlist survives a reload and has its own page", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/organizations/");
   await page.click("[data-save='jam']");
   await page.reload();
   await expect(page.locator(".bar [data-count-of='saved']")).toHaveText("1");
@@ -95,7 +100,7 @@ test("opening a shared shortlist doesn't change yours", async ({ page }) => {
 
 test("find with AI writes and copies a prompt", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/");
+  await page.goto("/organizations/");
   await page.click("#ai-open");
   await page.check("#ai-experienced");
   await expect(page.locator("#ai-prompt")).toHaveValue(/localhost:4321\/api\/organizations\.json/);
@@ -105,7 +110,7 @@ test("find with AI writes and copies a prompt", async ({ page, context }) => {
 });
 
 test("match me follows the track", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/match/");
   await expect(page.locator("#res li")).toHaveCount(6);
   await page.click("[data-wish='track'][data-value='designer']");
   await expect(page.locator("#res li").first()).toContainText("design");
@@ -115,7 +120,7 @@ test("search on another page goes to the results", async ({ page }) => {
   await page.goto("/organizations/bdk/");
   await page.fill("#nav-q", "mining");
   await page.press("#nav-q", "Enter");
-  await expect(page).toHaveURL(/\?q=mining#explore/);
+  await expect(page).toHaveURL(/\/organizations\/\?q=mining$/);
   await expect(page.locator("#q")).toHaveValue("mining");
 });
 
@@ -135,6 +140,127 @@ test("the theme follows the device until you choose", async ({ page }) => {
   await background("rgb(255, 255, 255)");
 });
 
+/** Opens a header link, through the menu on a phone. */
+async function visit(page: Page, name: RegExp) {
+  const menu = page.locator("[data-menu]");
+  if (await menu.isVisible()) await menu.click();
+  await page.locator(".nav").getByRole("link", { name }).click();
+}
+
+test("header links change page without a reload and show where you are", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => { (window as unknown as { kept: boolean }).kept = true; });
+  for (const [name, path, title] of [
+    [/^Organizations/, "/organizations/", "Find an organization"], [/^Match me/, "/match/", "Match me with an org"],
+    [/^Odds/, "/odds/", /1 in 6/], [/^Calendar/, "/calendar/", "How the 2026 calendar ran"],
+    [/^Get started/, "/getting-started/", "Getting started"], [/^Compare/, "/compare/", "Compare organizations"], [/^Shortlist/, "/shortlist/", "Your shortlist"],
+  ] as const) {
+    await visit(page, name);
+    await expect(page).toHaveURL(path);
+    await expect(page.locator("h1")).toHaveText(title);
+    await expect(page.locator(".nav [aria-current]")).toHaveCount(1);
+    await expect(page.locator(".nav [aria-current='page']")).toHaveAttribute("href", path);
+  }
+  expect(await page.evaluate(() => (window as unknown as { kept?: boolean }).kept)).toBe(true);
+});
+
+test("filters survive leaving the page, Back, Forward and a refresh", async ({ page }) => {
+  await page.goto("/organizations/");
+  await page.fill("#q", "wallet");
+  await page.selectOption("#sort", "name");
+  await expect(page.locator("#count")).toContainText("of 79");
+  const count = await page.locator(visibleCards).count();
+  await page.locator(`${visibleCards} .ct a`).first().click();
+  await expect(page).toHaveURL(/organizations\/[a-z0-9-]+\/$/);
+  await visit(page, /^Odds/);
+  await expect(page).toHaveURL("/odds/");
+  await page.goBack();
+  await page.goBack();
+  await expect(page).toHaveURL("/organizations/?q=wallet&sort=name");
+  await expect(page.locator(visibleCards)).toHaveCount(count);
+  await expect(page.locator("#q")).toHaveValue("wallet");
+  await page.goForward();
+  await page.goForward();
+  await expect(page).toHaveURL("/odds/");
+  await expect(page.locator("h1")).toContainText("1 in 6");
+  await visit(page, /^Organizations/);
+  await expect(page).toHaveURL("/organizations/?q=wallet&sort=name");
+  await page.reload();
+  await expect(page.locator(visibleCards)).toHaveCount(count);
+  await expect(page.locator("#sort")).toHaveValue("name");
+});
+
+test("page code still runs once after going away and back", async ({ page }) => {
+  await page.goto("/organizations/");
+  for (let i = 0; i < 2; i++) {
+    await visit(page, /^Match me/);
+    await expect(page.locator("#res li")).toHaveCount(6);
+    await visit(page, /^Organizations/);
+    await expect(page.locator("#q")).toBeVisible();
+  }
+  await page.click("[data-save='bdk']");
+  await expect(page.locator(".bar [data-count-of='saved']")).toHaveText("1");
+  await page.click("#ai-open");
+  await expect(page.locator("#ai")).toBeVisible();
+  await page.click("#ai-close");
+  await openFilters(page);
+  await page.click("[data-more='topic']");
+  await expect(page.locator("[data-more='topic']")).toHaveAttribute("aria-expanded", "true");
+});
+
+test("match me remembers your picks", async ({ page }) => {
+  await page.goto("/match/");
+  await page.click("[data-wish='track'][data-value='designer']");
+  await page.locator("#res a").first().click();
+  await expect(page).toHaveURL(/\/organizations\//);
+  await visit(page, /^Match me/);
+  await expect(page.locator("[data-value='designer']")).toHaveAttribute("aria-pressed", "true");
+  await page.reload();
+  await expect(page.locator("[data-value='designer']")).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the theme stays when you change page", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await visit(page, /^Calendar/);
+  await expect(page).toHaveURL("/calendar/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.getByRole("button", { name: "Switch to light mode" })).toBeVisible();
+});
+
+for (const [from, to] of [
+  ["/#explore", "/organizations/"], ["/#match", "/match/"], ["/#odds", "/odds/"], ["/#timeline", "/calendar/"],
+  ["/?stack=Rust&summer=2026", "/organizations/?stack=Rust&summer=2026"], ["/?area=ln#explore", "/organizations/?area=ln"],
+]) {
+  test(`the old link ${from} still works`, async ({ page }) => {
+    await page.goto(from);
+    await expect(page).toHaveURL(to);
+  });
+}
+
+test("the header fits on one line at desktop and tablet widths", async ({ page }) => {
+  for (const width of [820, 1240, 1241, 1280, 1380, 1381, 1920]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/organizations/bdk/");
+    const middle = (selector: string) => page.locator(selector).evaluate((el) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); });
+    expect(Math.abs((await middle(".brand")) - (await middle(".theme"))), `${width}px`).toBeLessThan(6);
+  }
+});
+
+test("cards in a row line up", async ({ page }) => {
+  await page.goto("/organizations/");
+  const rows = await page.locator(visibleCards).evaluateAll((cards) => {
+    const seen: Record<number, string[]> = {};
+    for (const card of cards) {
+      const top = (part: string) => Math.round(card.querySelector(part)!.getBoundingClientRect().top);
+      (seen[Math.round(card.getBoundingClientRect().top)] ??= []).push([".yrs", ".wrap", ".cf"].map(top).join());
+    }
+    return Object.values(seen);
+  });
+  for (const row of rows) expect(new Set(row).size).toBe(1);
+});
+
 test("the countdown runs", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".ban .count")).toHaveText(/^\d+d \d\dh \d\dm \d\ds$|official/);
@@ -146,7 +272,7 @@ test("the API lists every org", async ({ request }) => {
   expect(orgs.find((o: { id: string }) => o.id === "bdk").stack).toContain("Rust");
 });
 
-for (const path of ["/", "/organizations/seedsigner/", "/organizations/mostro/", "/compare/?orgs=bdk,ldk,jam", "/shortlist/?orgs=bdk", "/technology/rust/", "/api/", "/about/", "/getting-started/", "/privacy/", "/contact/"]) {
+for (const path of ["/", "/organizations/", "/match/", "/odds/", "/calendar/", "/organizations/seedsigner/", "/organizations/mostro/", "/compare/?orgs=bdk,ldk,jam", "/shortlist/?orgs=bdk", "/technology/rust/", "/api/", "/about/", "/getting-started/", "/privacy/", "/contact/"]) {
   test(`${path} never scrolls sideways`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator("h1")).toBeVisible();
@@ -156,7 +282,7 @@ for (const path of ["/", "/organizations/seedsigner/", "/organizations/mostro/",
 
 test("internal links work", async ({ page, request }) => {
   const seen = new Set<string>();
-  for (const from of ["/", "/organizations/bdk/", "/technology/rust/", "/about/", "/getting-started/", "/api/"]) {
+  for (const from of ["/", "/organizations/", "/match/", "/odds/", "/calendar/", "/organizations/bdk/", "/technology/rust/", "/about/", "/getting-started/", "/api/"]) {
     await page.goto(from);
     for (const href of await page.locator("a[href^='/']").evaluateAll((links) => links.map((a) => a.getAttribute("href")!.split(/[?#]/)[0]))) seen.add(href);
   }

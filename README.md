@@ -18,19 +18,43 @@ This is an independent community project. It is not run or endorsed by Summer of
 
 ## Features
 
-- **Search and filters** by summer, area, stack and topic, on the home page, with links you can share
-- **Overview** at `/landing/`: every summer is a block, and every org is a tile sized by its projects
+**Find an org**
+
+- **Search and filters** by summer, area, stack and topic. The filters stay in view while you scroll, and the link keeps your choices so you can share it
+- **Match me:** pick your stack, interests and track, and get orgs with the reasons they fit
 - **Find with AI:** a ready prompt that lets any assistant read the data and send back a shortlist link
+
+**Look closer**
+
 - **A page for every org** with a projects-by-year chart, its 2026 ideas and where to talk to the team
 - **Compare** up to six orgs, and share the comparison with a link
 - **Shortlist** that stays in your browser, with a share link
 - **Technology pages**, such as every org that uses Rust
+
+**Plan ahead**
+
+- **Odds and calendar** from the program's published numbers
 - **Countdown** to the next application window, marked as an estimate until dates are announced
 - **Getting started** guide for new contributors
+
+**And also**
+
 - **Light and dark mode**, following your device until you choose
-- **Match me:** pick your stack, interests and track, and get orgs with the reasons they fit
-- **Odds and calendar** from the program's published numbers
-- **Open data** at `/api/organizations.json`, with docs at `/api/`
+- **Open data** at [`/api/organizations.json`](https://sob-organizations.vercel.app/api/organizations.json), with [docs](https://sob-organizations.vercel.app/api/)
+- **No accounts, ads or analytics**
+
+## Pages
+
+| Page | What it shows |
+| --- | --- |
+| [`/`](https://sob-organizations.vercel.app/) | Every org, with search and filters |
+| [`/match/`](https://sob-organizations.vercel.app/match/) | Orgs that fit your skills |
+| [`/compare/`](https://sob-organizations.vercel.app/compare/) | Up to six orgs side by side |
+| [`/shortlist/`](https://sob-organizations.vercel.app/shortlist/) | The orgs you saved |
+| [`/odds/`](https://sob-organizations.vercel.app/odds/) | How many people applied and got in |
+| [`/calendar/`](https://sob-organizations.vercel.app/calendar/) | How the 2026 rounds ran |
+| [`/getting-started/`](https://sob-organizations.vercel.app/getting-started/) | What to do before applications open |
+| [`/landing/`](https://sob-organizations.vercel.app/landing/) | Every summer as a block of org tiles |
 
 ## Run it locally
 

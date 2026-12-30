@@ -2,15 +2,15 @@
   <img src="public/favicon.svg" width="88" alt="">
   <h1>SoB Explorer</h1>
   <p>Find the Summer of Bitcoin organization that fits you.</p>
+  <p><a href="https://sob-organizations.vercel.app"><b>Open the site</b></a></p>
 
-  [![Stars](https://img.shields.io/github/stars/Aarohii2004/sob-explorer?color=f7931a)](https://github.com/Aarohii2004/sob-explorer/stargazers)
-  [![Forks](https://img.shields.io/github/forks/Aarohii2004/sob-explorer?color=f7931a)](https://github.com/Aarohii2004/sob-explorer/forks)
-  [![Contributors](https://img.shields.io/github/contributors/Aarohii2004/sob-explorer?color=f7931a)](https://github.com/Aarohii2004/sob-explorer/graphs/contributors)
-  [![CI](https://github.com/Aarohii2004/sob-explorer/actions/workflows/ci.yml/badge.svg)](https://github.com/Aarohii2004/sob-explorer/actions/workflows/ci.yml)
+  [![Stars](https://img.shields.io/github/stars/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/stargazers)
+  [![Forks](https://img.shields.io/github/forks/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/forks)
+  [![Contributors](https://img.shields.io/github/contributors/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/graphs/contributors)
   [![License: MIT](https://img.shields.io/badge/license-MIT-f7931a)](LICENSE)
 </div>
 
-![The landing page: each summer drawn as a block filled with organization tiles](docs/preview.png)
+![The home page: search and filters next to cards for each organization](docs/preview.png)
 
 Summer of Bitcoin lists its organizations and past projects on separate pages for each year. SoB Explorer puts six summers in one place: 79 organizations, 275 student projects and 67 ideas from 2026.
 
@@ -18,8 +18,8 @@ This is an independent community project. It is not run or endorsed by Summer of
 
 ## Features
 
-- **Blocks:** every summer is a block, and every org is a tile sized by its projects
-- **Search and filters** by summer, area, stack and topic, with links you can share
+- **Search and filters** by summer, area, stack and topic, on the home page, with links you can share
+- **Overview** at `/landing/`: every summer is a block, and every org is a tile sized by its projects
 - **Find with AI:** a ready prompt that lets any assistant read the data and send back a shortlist link
 - **A page for every org** with a projects-by-year chart, its 2026 ideas and where to talk to the team
 - **Compare** up to six orgs, and share the comparison with a link
@@ -37,8 +37,8 @@ This is an independent community project. It is not run or endorsed by Summer of
 You need Node.js 22.12 or newer.
 
 ```sh
-git clone https://github.com/Aarohii2004/sob-explorer.git
-cd sob-explorer
+git clone https://github.com/Aarohii2004/Sob-Organizations.git
+cd Sob-Organizations
 npm install
 npm run dev
 ```

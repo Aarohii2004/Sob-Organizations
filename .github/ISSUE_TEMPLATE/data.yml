@@ -1,16 +1,53 @@
 name: Fix or add data
 description: Something about an organization, project or idea is wrong or missing
+title: "[Data] "
 labels: [data]
 body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping keep the data right. Please report one organization per issue, and leave out student names.
   - type: input
     id: org
-    attributes: { label: Organization }
+    attributes:
+      label: Organization
+      description: The name, or the link to its page on this site
+      placeholder: Electrum Wallet
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - Description, stack or topics
+        - Links or logo
+        - Student projects
+        - Ideas for 2026
+        - Years it took part
+        - An organization that is missing
+        - Something else
     validations: { required: true }
   - type: textarea
+    id: now
+    attributes:
+      label: What does the site say now?
+      description: Leave this empty if something is missing
+      placeholder: The Website button opens a page that no longer exists.
+  - type: textarea
     id: change
-    attributes: { label: What should change? }
+    attributes:
+      label: What should it say?
+      placeholder: It should open https://example.org
     validations: { required: true }
   - type: input
     id: source
-    attributes: { label: Source, description: A link that shows the correct information }
+    attributes:
+      label: Source
+      description: A link that shows the correct information
+      placeholder: https://www.summerofbitcoin.org/organizations
     validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I'd like to open a pull request for this

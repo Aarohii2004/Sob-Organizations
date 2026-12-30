@@ -7,7 +7,7 @@ if (!token) fail("Set GITHUB_TOKEN first.");
 
 const dir = new URL("../data/organizations/", import.meta.url);
 const names = [...new Set([
-  "Aarohii2004/sob-explorer", // this site, for the star count in the header
+  "Aarohii2004/Sob-Organizations", // this site, for the star count in the header
   ...readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
     .map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")).github)
     .filter((g) => g?.includes("/")),

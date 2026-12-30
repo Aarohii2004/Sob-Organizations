@@ -1,15 +1,44 @@
 name: Report a bug
 description: The site does something it shouldn't
+title: "[Bug] "
 labels: [bug]
 body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Copy the link from your address bar
+      placeholder: https://sob-organizations.vercel.app/organizations/
+    validations: { required: true }
   - type: textarea
     id: what
-    attributes: { label: What happened, and what did you expect? }
+    attributes:
+      label: What happened?
+      description: You can drop a screenshot here
+      placeholder: I picked Rust in the filters and the list was empty.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      placeholder: To see the orgs that use Rust.
     validations: { required: true }
   - type: textarea
     id: steps
-    attributes: { label: Steps to see it }
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open the Organizations page
+        2. Tick Rust under Stack
+        3. Look at the list
     validations: { required: true }
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Computer, Phone, Tablet]
   - type: input
     id: browser
-    attributes: { label: Browser and device }
+    attributes:
+      label: Browser
+      placeholder: Chrome on Android

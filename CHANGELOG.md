@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Light and dark switch in the header. It follows your device until you choose
+
 ## 1.1.0
 
 - Find with AI: copy a prompt that reads the site's data

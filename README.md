@@ -4,7 +4,7 @@
   <p>Find the Summer of Bitcoin organization that fits you.</p>
   <p><a href="https://sob-organizations.vercel.app"><b>Open the site</b></a></p>
 
-  [![Stars](https://img.shields.io/github/stars/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/stargazers)
+  [![Stars](https://img.shields.io/github/stars/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations)
   [![Forks](https://img.shields.io/github/forks/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/forks)
   [![Contributors](https://img.shields.io/github/contributors/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/graphs/contributors)
   [![License: MIT](https://img.shields.io/badge/license-MIT-f7931a)](LICENSE)

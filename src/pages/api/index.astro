@@ -1,0 +1,29 @@
+---
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { AREAS } from "../../lib/constants";
+import { orgs } from "../../lib/load";
+const jam = orgs.find((o) => o.id === "jam")!;
+const example = JSON.stringify({ id: jam.id, ...jam.data }, null, 2);
+const fields = [
+  ["id", "Page address and link id, such as bdk"], ["name, short, description", "Name, two-letter tag and one-line description"],
+  ["area", `One of ${Object.keys(AREAS).join(", ")}`], ["stack, topics", "Languages, tools and subjects"],
+  ["github, website, chat, official2026", "Links, when known"], ["in2026", "Did the org take part in 2026?"],
+  ["ideas2026", "Ideas from the official page, with track and summary"], ["projects", "Student projects by summer, with how many students worked on each"],
+  ["stats", "Stars, open good first issues and last push, or null"],
+];
+---
+<Base title="API | SoB Explorer" description="Every Summer of Bitcoin organization as one free JSON file. No key needed.">
+  <PageHead title="API"><p>Every org on this site as one JSON file. It is free and needs no key.</p></PageHead>
+  <main class="band prose" id="main"><div class="in">
+    <h2>Get the data</h2>
+    <pre><code>GET {new URL("/api/organizations.json", Astro.site).href}</code></pre>
+    <p><a href="/api/organizations.json">Open the file</a>. It updates whenever the site is deployed.</p>
+    <h2>Fields</h2>
+    <dl>{fields.map(([name, text]) => <><dt><code>{name}</code></dt><dd>{text}</dd></>)}</dl>
+    <h2>One org</h2>
+    <pre><code>{example}</code></pre>
+    <h2>Links you can build</h2>
+    <p><code>/shortlist/?orgs=bdk,cove</code> opens a shared shortlist, <code>/compare/?orgs=bdk,cove</code> opens a comparison, and <code>/?stack=Rust&amp;summer=2026</code> opens a filtered list.</p>
+  </div></main>
+</Base>

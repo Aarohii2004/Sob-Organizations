@@ -1,0 +1,30 @@
+---
+import Banner from "../components/Banner.astro";
+import Hero from "../components/Hero.astro";
+import OrgDataJson from "../components/OrgDataJson.astro";
+import Base from "../layouts/Base.astro";
+import { MAX_COMPARE, SUMMERS } from "../lib/constants";
+import { orgs } from "../lib/load";
+
+const routes = [
+  { href: "/", title: "Organizations", text: `Search and filter all ${orgs.length} orgs by summer, area, stack and topic.`, keep: true },
+  { href: "/match/", title: "Match me", text: "Pick your stack, interests and track, and see which orgs fit and why." },
+  { href: "/odds/", title: "Odds", text: "How many people applied, and how many got through each round." },
+  { href: "/calendar/", title: "Calendar", text: "How the 2026 rounds ran, so you can plan ahead for 2027." },
+  { href: "/getting-started/", title: "Getting started", text: "What to do before applications open, and how to write a good proposal." },
+  { href: "/compare/", title: "Compare", text: `Put up to ${MAX_COMPARE} orgs side by side and share the link.` },
+];
+---
+<Base title="Every summer, block by block | SoB Explorer" description={`Six summers of Summer of Bitcoin as blocks: ${orgs.length} organizations, sized by what students built there.`}>
+  <Hero orgs={orgs} />
+  <main class="band" id="main"><div class="in" id="home">
+    <Banner />
+    <h2>Six summers in one place</h2>
+    <p>{orgs.length} organizations from {SUMMERS.at(-1)} to {SUMMERS[0]}, with what students built and what each team wanted next. Start wherever helps you most.</p>
+    <ul class="routes">
+      {routes.map((r) => <li><a href={r.href} data-orgs-link={r.keep ? "" : undefined}>{r.title}</a><p>{r.text}</p></li>)}
+    </ul>
+  </div></main>
+  <OrgDataJson />
+  <script src="../scripts/home.ts"></script>
+</Base>

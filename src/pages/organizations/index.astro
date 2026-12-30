@@ -1,13 +1,9 @@
 ---
-import Explore from "../../components/Explore.astro";
-import OrgDataJson from "../../components/OrgDataJson.astro";
-import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
-import { orgs } from "../../lib/load";
+/** The list lives on the home page now. This keeps old and shared links working, with their filters. */
 ---
-<Base title="Find an organization | SoB Explorer" description={`Search and filter ${orgs.length} Summer of Bitcoin organizations by summer, area, stack and topic.`}>
-  <PageHead title="Find an organization" crumb="Organizations" search={false}><p>Search and filter every org, then save or compare the ones you like.</p></PageHead>
-  <main id="main"><Explore /></main>
-  <OrgDataJson />
-  <script src="../../scripts/organizations.ts"></script>
+<Base title="Organizations | SoB Explorer" description="The list of organizations is on the home page." noindex>
+  <script is:inline slot="head">location.replace(`/${location.search}`);</script>
+  <noscript slot="head"><meta http-equiv="refresh" content="0;url=/" /></noscript>
+  <main class="band" id="main"><div class="in"><h1>The list has moved</h1><p><a href="/">See the organizations</a></p></div></main>
 </Base>

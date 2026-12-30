@@ -272,6 +272,24 @@ test("switching the theme fades, unless reduced motion is on", async ({ page }) 
   expect(errors).toEqual([]);
 });
 
+test("arrows move through the summers with a mouse", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const older = page.locator("[data-turn='1']"), newer = page.locator("[data-turn='-1']");
+  if (isMobile) return expect(older).toBeHidden();
+  await expect(newer).toBeHidden();
+  const oldest = page.locator(".block").last();
+  for (let i = 0; i < 8 && await older.isVisible(); i++) {
+    const before = await page.locator("#chain").evaluate((el) => el.scrollLeft);
+    await older.click();
+    await expect.poll(() => page.locator("#chain").evaluate((el) => el.scrollLeft)).toBeGreaterThan(before + 100);
+    await page.waitForTimeout(500);
+  }
+  await expect(older).toBeHidden();
+  await expect(oldest).toBeInViewport({ ratio: 0.9 });
+  await newer.click();
+  await expect(older).toBeVisible();
+});
+
 test("the theme stays when you change page", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");

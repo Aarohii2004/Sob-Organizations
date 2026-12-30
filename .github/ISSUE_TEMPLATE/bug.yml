@@ -8,7 +8,7 @@ body:
     attributes:
       label: Page
       description: Copy the link from your address bar
-      placeholder: https://sob-organizations.vercel.app/organizations/
+      placeholder: https://sob-organizations.vercel.app/
     validations: { required: true }
   - type: textarea
     id: what

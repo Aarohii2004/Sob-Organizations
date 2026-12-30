@@ -12,7 +12,7 @@ const byId = new Map(orgs.map((o) => [o.id, o]));
 const list = sortOrgs(orgs.filter((o) => o.data.stack.includes(name)).map((o) => o.summary), "recent").map((s) => byId.get(s.id)!);
 const recent = list.filter((o) => o.data.in2026).length;
 ---
-<Base title={`${name} organizations in Summer of Bitcoin | SoB Explorer`} description={`${plural(list.length, "Summer of Bitcoin organization")} that use ${name}, with past student projects and 2026 ideas.`}>
+<Base title={`${name} organizations in Summer of Bitcoin | SoB Organizations`} description={`${plural(list.length, "Summer of Bitcoin organization")} that use ${name}, with past student projects and 2026 ideas.`}>
   <PageHead title={`${name} organizations`} crumb={name}><p>{plural(list.length, "org")} that use {name}. {recent} of them took part in 2026.</p></PageHead>
   <main class="band" id="main"><div class="in">
     <div class="grid">{list.map((org) => <OrgCard org={org} />)}</div>

@@ -1,0 +1,18 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { REPO_URL } from "../lib/constants";
+---
+<Base title="Contact | SoB Explorer" description="Report a mistake, suggest a feature or reach the maintainer of SoB Explorer.">
+  <PageHead title="Contact"><p>Pick the quickest way for what you need.</p></PageHead>
+  <main class="band prose" id="main"><div class="in">
+    <h2>Something is wrong or missing</h2>
+    <p><a href={`${REPO_URL}/issues/new/choose`}>Open an issue on GitHub</a>. Include a link to the correct information.</p>
+    <h2>You run one of these orgs</h2>
+    <p>Open an issue or a pull request to change your description, links or logo.</p>
+    <h2>Anything else</h2>
+    <p>Message <a href="https://x.com/0xAarohi">@0xAarohi</a> on X.</p>
+    <h2>Questions about the program</h2>
+    <p>This site can't answer questions about applications or stipends. Use the <a href="https://www.summerofbitcoin.org/contact-us">official contact page</a>.</p>
+  </div></main>
+</Base>

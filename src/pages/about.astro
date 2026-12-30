@@ -1,0 +1,29 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Base from "../layouts/Base.astro";
+import { REPO_URL } from "../lib/constants";
+import { orgs } from "../lib/load";
+const projects = orgs.reduce((n, o) => n + o.summary.projects, 0);
+const ideas = orgs.reduce((n, o) => n + o.data.ideas2026.length, 0);
+---
+<Base title="About the data | SoB Explorer" description="Where the organizations, projects and ideas on SoB Explorer come from, and what to keep in mind when you use them.">
+  <PageHead title="About the data" crumb="About"><p>{orgs.length} orgs, {projects} student projects and {ideas} ideas from six summers.</p></PageHead>
+  <main class="band prose" id="main"><div class="in">
+    <h2>Why this site exists</h2>
+    <p>The official site lists orgs and past projects on a separate page for each year. This site puts them together, so you can see who keeps coming back and what students built there.</p>
+    <p>It is an independent community project. It is not run or endorsed by Summer of Bitcoin.</p>
+    <h2>Where the data comes from</h2>
+    <p>Orgs, ideas and project titles come from the official <a href="https://www.summerofbitcoin.org/organizations">2026 organizations</a> and <a href="https://www.summerofbitcoin.org/past-programs">past programs</a> pages, read on 30 December 2026. Dates come from <a href="https://www.summerofbitcoin.org/how-it-works">How it works</a>. Star counts come from GitHub.</p>
+    <h2>Keep in mind</h2>
+    <ul>
+      <li>Descriptions, idea summaries, stack and topic tags are written for this site. Read the official page before you write a proposal.</li>
+      <li>Student names are left out on purpose.</li>
+      <li>Projects are counted from the listed entries. The official totals differ by one in 2021 and 2024.</li>
+      <li>Some 2022 entries list several ideas at once. This site keeps the one that fits the org.</li>
+      <li>Mostro is in the 2026 results but not on the official org page, so it has no ideas here.</li>
+      <li>Taking part before doesn't mean an org will be back in 2027.</li>
+    </ul>
+    <h2>Fix something</h2>
+    <p>Each org is one JSON file. <a href={`${REPO_URL}/tree/main/data/organizations`}>Find it on GitHub</a>, change it, and open a pull request with your source.</p>
+  </div></main>
+</Base>

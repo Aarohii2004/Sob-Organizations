@@ -1,10 +1,10 @@
 ---
 import Nav from "./Nav.astro";
 /** Header for every page except the home page and org pages. */
-const { title, crumb } = Astro.props as { title: string; crumb?: string };
+const { title, crumb, search } = Astro.props as { title: string; crumb?: string; search?: boolean };
 ---
 <header class="phead">
-  <Nav />
+  <Nav search={search} />
   <div class="lead">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{crumb ?? title}</span></nav>
     <h1>{title}</h1>

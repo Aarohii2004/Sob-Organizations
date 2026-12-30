@@ -1,0 +1,13 @@
+---
+import Explore from "../../components/Explore.astro";
+import OrgDataJson from "../../components/OrgDataJson.astro";
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { orgs } from "../../lib/load";
+---
+<Base title="Find an organization | SoB Explorer" description={`Search and filter ${orgs.length} Summer of Bitcoin organizations by summer, area, stack and topic.`}>
+  <PageHead title="Find an organization" crumb="Organizations" search={false}><p>Search and filter every org, then save or compare the ones you like.</p></PageHead>
+  <main id="main"><Explore /></main>
+  <OrgDataJson />
+  <script src="../../scripts/organizations.ts"></script>
+</Base>

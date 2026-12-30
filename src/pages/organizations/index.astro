@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 /** The list lives on the home page now. This keeps old and shared links working, with their filters. */
 ---
-<Base title="Organizations | SoB Explorer" description="The list of organizations is on the home page." noindex>
+<Base title="Organizations | SoB Organizations" description="The list of organizations is on the home page." noindex>
   <script is:inline slot="head">location.replace(`/${location.search}`);</script>
   <noscript slot="head"><meta http-equiv="refresh" content="0;url=/" /></noscript>
   <main class="band" id="main"><div class="in"><h1>The list has moved</h1><p><a href="/">See the organizations</a></p></div></main>

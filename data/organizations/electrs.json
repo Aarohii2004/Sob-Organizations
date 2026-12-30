@@ -1,0 +1,25 @@
+{
+  "name": "Electrs",
+  "short": "El",
+  "area": "node",
+  "description": "A fast Electrum server in Rust for running your own wallet backend.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "wallet backend",
+    "database",
+    "indexing"
+  ],
+  "github": "romanz/electrs",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Choosing a better database for electrs",
+        "students": 1
+      }
+    ]
+  }
+}

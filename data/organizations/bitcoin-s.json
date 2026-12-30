@@ -1,0 +1,35 @@
+{
+  "name": "Bitcoin-S",
+  "short": "BS",
+  "area": "node",
+  "description": "A Bitcoin toolkit in Scala, best known for its DLC work.",
+  "stack": [
+    "Scala"
+  ],
+  "topics": [
+    "light client",
+    "peer-to-peer"
+  ],
+  "github": "bitcoin-s/bitcoin-s",
+  "logo": "bitcoin-s",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Multiple peer-to-peer connections",
+        "students": 1
+      },
+      {
+        "title": "Mempool for Bitcoin-S",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Multi-peer neutrino",
+        "students": 1
+      }
+    ]
+  }
+}

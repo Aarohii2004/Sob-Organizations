@@ -1,0 +1,45 @@
+{
+  "name": "Specter Desktop",
+  "short": "Sp",
+  "area": "wallet",
+  "description": "A desktop coordinator for multisig with hardware wallets.",
+  "stack": [
+    "Python"
+  ],
+  "topics": [
+    "desktop",
+    "multisig",
+    "wallet",
+    "plugins"
+  ],
+  "github": "cryptoadvance/specter-desktop",
+  "logo": "cryptoadvance",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "CLI improvements",
+        "students": 2
+      }
+    ],
+    "2022": [
+      {
+        "title": "Access tokens for the REST API",
+        "students": 1
+      },
+      {
+        "title": "Spotbit plugin",
+        "students": 1
+      },
+      {
+        "title": "Loans plugin",
+        "students": 1
+      },
+      {
+        "title": "Warden plugin",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "JoinMarket",
+  "short": "JM",
+  "area": "p2p",
+  "description": "A market where makers get paid to join coinjoin transactions.",
+  "stack": [
+    "Python"
+  ],
+  "topics": [
+    "privacy",
+    "coinjoin",
+    "web"
+  ],
+  "github": "JoinMarket-Org/joinmarket-clientserver",
+  "logo": "JoinMarket-Org",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Interactive interface with Flask and React",
+        "students": 1
+      },
+      {
+        "title": "Web app to control JoinMarket remotely",
+        "students": 1
+      }
+    ]
+  }
+}

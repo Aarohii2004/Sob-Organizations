@@ -1,0 +1,91 @@
+{
+  "name": "SeedSigner",
+  "short": "Se",
+  "area": "wallet",
+  "description": "A do-it-yourself, air-gapped signing device made from cheap parts.",
+  "stack": [
+    "Python",
+    "C",
+    "MicroPython"
+  ],
+  "topics": [
+    "hardware",
+    "signing",
+    "embedded",
+    "accessibility",
+    "testing"
+  ],
+  "github": "SeedSigner/seedsigner",
+  "logo": "SeedSigner",
+  "website": "https://www.seedsigner.com",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recEv7XbVcg3h75qT",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/seedsigner_new_devs"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "MicroPython port R&D",
+      "track": "developer",
+      "summary": "Early work on a secure bootloader and running code from an SD card."
+    },
+    {
+      "title": "Meta-intelligence library and AI project manager",
+      "track": "developer",
+      "summary": "Track discussions and reviews, and point contributors at PRs worth their time."
+    },
+    {
+      "title": "Property tests for the PSBT parser and QR decoder",
+      "track": "developer",
+      "summary": "Fuzz, benchmark and enforce coverage on the two paths that move funds."
+    },
+    {
+      "title": "Localization pipeline",
+      "track": "developer",
+      "summary": "CI checks, a public screenshot gallery and a translator quickstart."
+    },
+    {
+      "title": "Alternative UIs for displays and accessibility",
+      "track": "developer",
+      "summary": "Low-resolution, text-only and spoken output on the same screen modules."
+    },
+    {
+      "title": "Flow test graph analyzer",
+      "track": "developer",
+      "summary": "Extract the navigation graph and report which paths have no tests."
+    }
+  ],
+  "projects": {
+    "2025": [
+      {
+        "title": "Accented characters in BIP39 passphrases",
+        "students": 1
+      },
+      {
+        "title": "SeedXOR",
+        "students": 1
+      },
+      {
+        "title": "Update the BIP85 implementation",
+        "students": 1
+      },
+      {
+        "title": "Clean up loading screens",
+        "students": 1
+      },
+      {
+        "title": "Create a seed with coin flips",
+        "students": 1
+      },
+      {
+        "title": "User guide",
+        "students": 1
+      },
+      {
+        "title": "Silent payments (BIP352)",
+        "students": 1
+      }
+    ]
+  }
+}

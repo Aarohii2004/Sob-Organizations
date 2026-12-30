@@ -1,0 +1,26 @@
+{
+  "name": "libbitcoin",
+  "short": "lb",
+  "area": "node",
+  "description": "A set of C++ libraries for building Bitcoin applications and nodes.",
+  "stack": [
+    "C++",
+    "SQLite"
+  ],
+  "topics": [
+    "full node",
+    "database"
+  ],
+  "github": "libbitcoin/libbitcoin-database",
+  "logo": "libbitcoin",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "SQLite database for libbitcoin",
+        "students": 2
+      }
+    ]
+  }
+}

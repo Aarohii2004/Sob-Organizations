@@ -1,0 +1,27 @@
+{
+  "name": "Ledger Bitcoin App",
+  "short": "Le",
+  "area": "wallet",
+  "description": "The Bitcoin app that runs on Ledger devices.",
+  "stack": [
+    "C",
+    "Python",
+    "Rust"
+  ],
+  "topics": [
+    "hardware",
+    "signing",
+    "embedded"
+  ],
+  "github": "LedgerHQ/app-bitcoin-new",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2023": [
+      {
+        "title": "Hot signing service for miniscript policies",
+        "students": 1
+      }
+    ]
+  }
+}

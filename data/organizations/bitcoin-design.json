@@ -1,0 +1,57 @@
+{
+  "name": "Bitcoin Design",
+  "short": "Ds",
+  "area": "learn",
+  "description": "An open community of designers working on Bitcoin's user experience.",
+  "stack": [
+    "Design"
+  ],
+  "topics": [
+    "user interface",
+    "UX research",
+    "education",
+    "accessibility"
+  ],
+  "github": "BitcoinDesign/Guide",
+  "logo": "BitcoinDesign",
+  "website": "https://bitcoin.design",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rechjnSJvdD5Poo8K",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.gg/K7aQ5PErht"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Refresh Bitcoin.Design for builders who use AI",
+      "track": "designer",
+      "summary": "Research how builders use the guide now, then plan agent-ready content."
+    }
+  ],
+  "projects": {
+    "2023": [
+      {
+        "title": "Lightning wallet for people with visual disabilities",
+        "students": 1
+      },
+      {
+        "title": "uMlando Wallet UI design",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "State of the union for Lightning UX",
+        "students": 1
+      },
+      {
+        "title": "Redesign the Border Wallets website",
+        "students": 1
+      },
+      {
+        "title": "Bitcoin UI gallery",
+        "students": 1
+      }
+    ]
+  }
+}

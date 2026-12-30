@@ -1,0 +1,26 @@
+{
+  "name": "LN History",
+  "short": "Hi",
+  "area": "ln",
+  "description": "Stores and analyses Lightning gossip to show how the network grew.",
+  "stack": [
+    "Python"
+  ],
+  "topics": [
+    "research",
+    "data analysis",
+    "networking"
+  ],
+  "github": "ln-history/ln-history",
+  "logo": "ln-history",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2025": [
+      {
+        "title": "Platform to store and analyse gossip messages",
+        "students": 1
+      }
+    ]
+  }
+}

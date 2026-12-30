@@ -1,0 +1,42 @@
+{
+  "name": "Padawan Wallet",
+  "short": "Pa",
+  "area": "wallet",
+  "description": "A testnet Android wallet that teaches Bitcoin as you use it.",
+  "stack": [
+    "Kotlin",
+    "Design"
+  ],
+  "topics": [
+    "mobile",
+    "wallet",
+    "education"
+  ],
+  "github": "thunderbiscuit/padawan-wallet",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Improvements to Padawan Wallet",
+        "students": 2
+      }
+    ],
+    "2022": [
+      {
+        "title": "Designing Padawan Wallet",
+        "students": 3
+      },
+      {
+        "title": "Advanced Bitcoin features",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Advanced Bitcoin features",
+        "students": 1
+      }
+    ]
+  }
+}

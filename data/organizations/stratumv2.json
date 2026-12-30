@@ -1,0 +1,37 @@
+{
+  "name": "Stratum V2",
+  "short": "S2",
+  "area": "mining",
+  "description": "The next mining protocol, which lets miners choose their own transactions.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "stratum v2",
+    "networking",
+    "performance"
+  ],
+  "github": "stratum-mining/stratum",
+  "logo": "stratum-mining",
+  "website": "https://stratumprotocol.org",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Examples, documentation and codebase improvements",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Stratum V1 support in the message generator",
+        "students": 1
+      },
+      {
+        "title": "Benchmarks",
+        "students": 1
+      }
+    ]
+  }
+}

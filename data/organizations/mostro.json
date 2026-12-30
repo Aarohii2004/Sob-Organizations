@@ -1,0 +1,19 @@
+{
+  "name": "Mostro",
+  "short": "Mo",
+  "area": "p2p",
+  "description": "Peer-to-peer bitcoin trading over Lightning, coordinated on Nostr.",
+  "stack": [
+    "Rust",
+    "Nostr"
+  ],
+  "topics": [
+    "peer-to-peer trading",
+    "payments"
+  ],
+  "github": "MostroP2P/mostro",
+  "logo": "MostroP2P",
+  "in2026": true,
+  "ideas2026": [],
+  "projects": {}
+}

@@ -1,0 +1,68 @@
+{
+  "name": "bcoin",
+  "short": "bc",
+  "area": "node",
+  "description": "A Bitcoin node and wallet library written in JavaScript.",
+  "stack": [
+    "JavaScript"
+  ],
+  "topics": [
+    "full node",
+    "wallet",
+    "light client",
+    "taproot"
+  ],
+  "github": "bcoin-org/bcoin",
+  "logo": "bcoin-org",
+  "website": "https://bcoin.io",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Test coverage, pruned nodes, block filters, BIP49 and BIP84",
+        "students": 1
+      },
+      {
+        "title": "Parity with Bitcoin Core: bech32m, Taproot, pruning",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Compact block filter service and neutrino client",
+        "students": 2
+      },
+      {
+        "title": "Branch-and-bound coin selection",
+        "students": 1
+      },
+      {
+        "title": "Update the RPC API and add tests",
+        "students": 1
+      },
+      {
+        "title": "Pruning and compact blocks",
+        "students": 1
+      },
+      {
+        "title": "Replace-by-fee review and wallet support",
+        "students": 1
+      },
+      {
+        "title": "Full Taproot validation",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Building a neutrino client",
+        "students": 1
+      },
+      {
+        "title": "Output script descriptors",
+        "students": 1
+      }
+    ]
+  }
+}

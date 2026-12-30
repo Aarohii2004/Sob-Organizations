@@ -1,0 +1,28 @@
+{
+  "name": "Saving Satoshi",
+  "short": "SS",
+  "area": "learn",
+  "description": "A role-playing game that teaches Bitcoin through code.",
+  "stack": [
+    "TypeScript",
+    "React"
+  ],
+  "topics": [
+    "education",
+    "game",
+    "web"
+  ],
+  "github": "saving-satoshi/saving-satoshi",
+  "logo": "saving-satoshi",
+  "website": "https://savingsatoshi.com",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2025": [
+      {
+        "title": "An educational Bitcoin RPG",
+        "students": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "Core Lightning",
+  "short": "CL",
+  "area": "ln",
+  "description": "A Lightning node built from small daemons and plugins.",
+  "stack": [
+    "C",
+    "Python",
+    "Rust"
+  ],
+  "topics": [
+    "Lightning node",
+    "plugins",
+    "routing",
+    "backups"
+  ],
+  "github": "ElementsProject/lightning",
+  "logo": "ElementsProject",
+  "website": "https://corelightning.org",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Native JavaScript socket for LN nodes, with BOLT12 decoding",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Plugin support for lndart.clightning",
+        "students": 3
+      },
+      {
+        "title": "Static channel backups",
+        "students": 1
+      },
+      {
+        "title": "Plugin support for the Rust RPC client",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Automated peer backups for channels",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Research on the pay plugin",
+        "students": 2
+      },
+      {
+        "title": "Private connection address",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Lightning Network",
+  "short": "L2",
+  "area": "ln",
+  "description": "Protocol-level research and testing across Lightning implementations.",
+  "stack": [
+    "Python",
+    "C++"
+  ],
+  "topics": [
+    "research",
+    "routing",
+    "fuzzing",
+    "testing"
+  ],
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Price of anarchy in selfish routing",
+        "students": 2
+      },
+      {
+        "title": "Min convex cost flow solver for payments",
+        "students": 1
+      },
+      {
+        "title": "Spec tests for lnprototest",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Fuzzing Lightning implementations",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Core Lightning Toolkit",
+  "short": "CT",
+  "area": "ln",
+  "description": "Apps and plugin tooling around Core Lightning.",
+  "stack": [
+    "TypeScript",
+    "Rust"
+  ],
+  "topics": [
+    "plugins",
+    "web",
+    "Lightning node"
+  ],
+  "github": "ElementsProject/cln-application",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2023": [
+      {
+        "title": "New actions for the CLN app",
+        "students": 1
+      },
+      {
+        "title": "New commands for a plugin manager",
+        "students": 1
+      }
+    ]
+  }
+}

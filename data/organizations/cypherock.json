@@ -1,0 +1,44 @@
+{
+  "name": "Cypherock",
+  "short": "Cy",
+  "area": "wallet",
+  "description": "A hardware wallet that splits its key across cards.",
+  "stack": [
+    "C",
+    "TypeScript",
+    "Design"
+  ],
+  "topics": [
+    "hardware",
+    "signing",
+    "embedded",
+    "wallet"
+  ],
+  "github": "Cypherock/x1_wallet_firmware",
+  "logo": "Cypherock",
+  "website": "https://cypherock.com",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Extend Bitcoin support in the X1",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "UX for HWI and Bitcoin-only firmware",
+        "students": 1
+      },
+      {
+        "title": "Hardware wallet interface for the X1",
+        "students": 1
+      },
+      {
+        "title": "Bitcoin-only firmware for the X1",
+        "students": 1
+      }
+    ]
+  }
+}

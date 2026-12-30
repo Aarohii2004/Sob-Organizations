@@ -1,0 +1,61 @@
+{
+  "name": "Bitcoin-Fuzz",
+  "short": "Fz",
+  "area": "node",
+  "description": "Feeds the same input to many Bitcoin libraries and reports where their answers differ.",
+  "stack": [
+    "C++",
+    "Python",
+    "Docker"
+  ],
+  "topics": [
+    "fuzzing",
+    "testing",
+    "security",
+    "dashboard",
+    "AI agents"
+  ],
+  "github": "bitcoinfuzz/bitcoinfuzz",
+  "logo": "bitcoinfuzz",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recRa9aW6e8h5lklz",
+  "chat": {
+    "label": "#bitcoin-fuzz on the Summer of Bitcoin Discord"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Module contributor kit",
+      "track": "developer",
+      "summary": "Scaffolding, guides and CI checks that make it easy to plug a new library into the fuzzer."
+    },
+    {
+      "title": "MCP server for bitcoinfuzz",
+      "track": "developer",
+      "summary": "A read-only interface agents can query for targets, module coverage and known bugs."
+    },
+    {
+      "title": "Driver correctness harness and mutator tests",
+      "track": "developer",
+      "summary": "Unit and property tests for the comparison driver and the custom mutators."
+    },
+    {
+      "title": "Campaign automation and monitoring dashboard",
+      "track": "developer",
+      "summary": "Run fuzzing campaigns, watch their health and alert on trouble."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "Serialization of Bitcoin protocol network messages",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Differential fuzzing of Bitcoin implementations",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Galoy",
+  "short": "Ga",
+  "area": "wallet",
+  "description": "The open banking stack behind the Blink wallet.",
+  "stack": [
+    "TypeScript",
+    "Rust",
+    "React Native"
+  ],
+  "topics": [
+    "banking",
+    "payments",
+    "mobile",
+    "infrastructure"
+  ],
+  "github": "GaloyMoney/blink",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Run a Galoy instance on Azure or AWS",
+        "students": 1
+      },
+      {
+        "title": "Proof of reserves for open-source banking",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Galoy CLI in Rust",
+        "students": 1
+      },
+      {
+        "title": "LNURL-withdraw service",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Multi-account support in the mobile app",
+        "students": 1
+      },
+      {
+        "title": "Optimization and security for Blink",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Add AWS to galoy-infra",
+        "students": 1
+      },
+      {
+        "title": "Upgrade Bria to BDK 1.0",
+        "students": 1
+      }
+    ]
+  }
+}

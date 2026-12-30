@@ -1,0 +1,59 @@
+{
+  "name": "Jam",
+  "short": "Ja",
+  "area": "p2p",
+  "description": "A friendly web interface for JoinMarket coinjoins.",
+  "stack": [
+    "TypeScript",
+    "React"
+  ],
+  "topics": [
+    "privacy",
+    "coinjoin",
+    "web",
+    "testing",
+    "onboarding"
+  ],
+  "github": "joinmarket-webui/jam",
+  "logo": "joinmarket-webui",
+  "website": "https://jamapp.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec5WneNpyyMsZtUR",
+  "chat": {
+    "label": "Matrix: #jam:bitcoin.kyoto"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Test coverage for Send and Earn",
+      "track": "developer",
+      "summary": "Deep tests for the flows that move money, enforced in CI."
+    },
+    {
+      "title": "Contextual wallet guidance",
+      "track": "developer",
+      "summary": "A state-aware journey card that tells new users what to do next."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "Coin control",
+        "students": 1
+      },
+      {
+        "title": "Redesign the fidelity bond flow",
+        "students": 1
+      },
+      {
+        "title": "Improved scheduled transactions",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Jam v2 UI",
+        "students": 1
+      }
+    ]
+  }
+}

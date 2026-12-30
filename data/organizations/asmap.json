@@ -1,0 +1,27 @@
+{
+  "name": "asmap",
+  "short": "as",
+  "area": "node",
+  "description": "Maps IP ranges to the networks that own them, so Bitcoin nodes can pick more diverse peers.",
+  "stack": [
+    "Python"
+  ],
+  "topics": [
+    "networking",
+    "peer-to-peer",
+    "data analysis",
+    "dashboard"
+  ],
+  "github": "bitcoin-core/asmap-data",
+  "website": "https://asmap.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=reckostNrzYA5HCpx",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "ASmap data analysis dashboard",
+      "track": "developer",
+      "summary": "Compare maps over time and show how the address-to-network data changes between releases."
+    }
+  ],
+  "projects": {}
+}

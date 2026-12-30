@@ -1,0 +1,39 @@
+{
+  "name": "Breez",
+  "short": "Br",
+  "area": "ln",
+  "description": "An SDK and app for adding self-custodial Lightning payments.",
+  "stack": [
+    "Rust",
+    "Dart"
+  ],
+  "topics": [
+    "SDK",
+    "payments",
+    "mobile"
+  ],
+  "github": "breez",
+  "logo": "breez",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Podcast player enhancements",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Nostr integration in Breez",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Nostr Wallet Connect for the Breez SDK",
+        "students": 1
+      }
+    ]
+  }
+}

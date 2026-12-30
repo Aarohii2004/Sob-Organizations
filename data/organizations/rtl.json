@@ -1,0 +1,32 @@
+{
+  "name": "RTL",
+  "short": "RT",
+  "area": "ln",
+  "description": "Ride The Lightning, a web interface for running a Lightning node.",
+  "stack": [
+    "TypeScript"
+  ],
+  "topics": [
+    "dashboard",
+    "web",
+    "node management"
+  ],
+  "github": "Ride-The-Lightning/RTL",
+  "logo": "Ride-The-Lightning",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Logging, CPFP and BOLT12 support",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Quickpay browser extension",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "BTCPay Server",
+  "short": "BP",
+  "area": "learn",
+  "description": "A self-hosted payment processor for merchants.",
+  "stack": [
+    "C#"
+  ],
+  "topics": [
+    "payments",
+    "merchants",
+    "web"
+  ],
+  "github": "btcpayserver/btcpayserver",
+  "logo": "btcpayserver",
+  "website": "https://btcpayserver.org",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "File upload and management",
+        "students": 1
+      },
+      {
+        "title": "BTCPay Server and NBXplorer improvements",
+        "students": 1
+      }
+    ]
+  }
+}

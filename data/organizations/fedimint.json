@@ -1,0 +1,69 @@
+{
+  "name": "Fedimint",
+  "short": "Fe",
+  "area": "p2p",
+  "description": "Community-run federations that issue private ecash backed by bitcoin.",
+  "stack": [
+    "Rust",
+    "TypeScript",
+    "Kotlin",
+    "Swift"
+  ],
+  "topics": [
+    "ecash",
+    "privacy",
+    "SDK",
+    "mobile",
+    "web"
+  ],
+  "github": "fedimint/fedimint",
+  "logo": "fedimint",
+  "website": "https://fedimint.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recFhnUsF9oD69Avh",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Native Kotlin and Swift bindings for the SDK",
+      "track": "developer",
+      "summary": "Idiomatic mobile access through UniFFI, with packages and sample apps."
+    }
+  ],
+  "projects": {
+    "2022": [
+      {
+        "title": "Nix module for MiniMint",
+        "students": 1
+      },
+      {
+        "title": "Graphical wallet using WASM",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Alternatives to the HBBFT consensus algorithm",
+        "students": 1
+      },
+      {
+        "title": "Federate all the things",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Write a Fedimint module",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Fedimint web wallet using the web SDK",
+        "students": 1
+      },
+      {
+        "title": "Improve the Fedimint web SDK",
+        "students": 1
+      }
+    ]
+  }
+}

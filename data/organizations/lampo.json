@@ -1,0 +1,35 @@
+{
+  "name": "lampo",
+  "short": "la",
+  "area": "ln",
+  "description": "A modular Lightning node in Rust, built on LDK.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "Lightning node",
+    "testing",
+    "command line"
+  ],
+  "github": "vincenzopalazzo/lampo.rs",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Experimental RGB support",
+        "students": 1
+      },
+      {
+        "title": "Proof of concept for a VLS signer",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Tests, proof of concept and clap-cli",
+        "students": 1
+      }
+    ]
+  }
+}

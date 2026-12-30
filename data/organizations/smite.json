@@ -1,0 +1,50 @@
+{
+  "name": "smite",
+  "short": "sm",
+  "area": "ln",
+  "description": "Coverage-guided fuzzing that hunts bugs in Lightning node implementations.",
+  "stack": [
+    "Rust",
+    "Docker"
+  ],
+  "topics": [
+    "fuzzing",
+    "testing",
+    "security",
+    "Lightning node"
+  ],
+  "github": "morehouse/smite",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rechPrxYorYuYZikK",
+  "chat": {
+    "label": "#lightning-network on the Summer of Bitcoin Discord"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Comprehensive documentation",
+      "track": "developer",
+      "summary": "An architecture guide, tutorials and contributor docs tested by people new to the project."
+    },
+    {
+      "title": "Gossip message fuzzing",
+      "track": "developer",
+      "summary": "Generate valid, signed gossip messages to reach deeper validation code."
+    },
+    {
+      "title": "Smitebot campaign manager",
+      "track": "developer",
+      "summary": "A Rust CLI that launches campaigns, cleans up, triages crashes and publishes coverage."
+    },
+    {
+      "title": "Advanced mutators with evaluation",
+      "track": "developer",
+      "summary": "Reorder, splice, delete and insert steps, then measure what helps."
+    },
+    {
+      "title": "Dual funding fuzzing",
+      "track": "developer",
+      "summary": "Exercise the multi-round interactive transaction protocol."
+    }
+  ],
+  "projects": {}
+}

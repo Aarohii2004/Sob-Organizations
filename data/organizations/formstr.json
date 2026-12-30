@@ -1,0 +1,47 @@
+{
+  "name": "Formstr",
+  "short": "Fo",
+  "area": "nostr",
+  "description": "Forms and productivity apps that store data on Nostr.",
+  "stack": [
+    "TypeScript",
+    "Nostr",
+    "WebAssembly"
+  ],
+  "topics": [
+    "forms",
+    "web",
+    "AI",
+    "storage"
+  ],
+  "github": "formstr-hq/nostr-forms",
+  "logo": "formstr-hq",
+  "website": "https://formstr.app",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recXlScc4bc4MDhbZ",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Formstr super app",
+      "track": "developer",
+      "summary": "Calendar, notes, files and forms in one app with an AI interface."
+    },
+    {
+      "title": "Small language model runner in the apps",
+      "track": "developer",
+      "summary": "A standalone module for local AI, first used in a notes product."
+    },
+    {
+      "title": "Distributed storage over Yggdrasil",
+      "track": "developer",
+      "summary": "A relay and file server reachable over a mesh network."
+    }
+  ],
+  "projects": {
+    "2025": [
+      {
+        "title": "Ollama integration",
+        "students": 1
+      }
+    ]
+  }
+}

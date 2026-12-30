@@ -1,0 +1,61 @@
+{
+  "name": "ContextVM",
+  "short": "CV",
+  "area": "nostr",
+  "description": "Carries MCP, the protocol AI tools speak, over Nostr.",
+  "stack": [
+    "Rust",
+    "TypeScript",
+    "Nostr",
+    "Design"
+  ],
+  "topics": [
+    "AI agents",
+    "SDK",
+    "networking",
+    "web"
+  ],
+  "github": "ContextVM/sdk",
+  "logo": "ContextVM",
+  "website": "https://contextvm.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recWfSFhrkwCapzD9",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Server identity and profiles",
+      "track": "designer",
+      "summary": "A standard for servers to publish who runs them and what changed."
+    },
+    {
+      "title": "Rust SDK",
+      "track": "developer",
+      "summary": "Match the TypeScript SDK and open the way to other languages."
+    },
+    {
+      "title": "Common tool schemas",
+      "track": "developer",
+      "summary": "Shared interfaces so servers from different people work alike."
+    },
+    {
+      "title": "Website chat interface",
+      "track": "designer",
+      "summary": "Try ContextVM servers from the browser with no setup."
+    },
+    {
+      "title": "Website UX and self-hosting",
+      "track": "designer",
+      "summary": "Research and content that cut friction for new users."
+    },
+    {
+      "title": "Server reviews",
+      "track": "designer",
+      "summary": "A convention for public feedback on server announcements."
+    },
+    {
+      "title": "Payloads larger than relay limits",
+      "track": "developer",
+      "summary": "Chunked transport that keeps MCP semantics intact."
+    }
+  ],
+  "projects": {}
+}

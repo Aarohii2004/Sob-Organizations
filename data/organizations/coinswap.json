@@ -1,0 +1,61 @@
+{
+  "name": "Coinswap",
+  "short": "Cs",
+  "area": "p2p",
+  "description": "Trustless coin swaps between strangers that break the on-chain trail.",
+  "stack": [
+    "Rust",
+    "Kotlin"
+  ],
+  "topics": [
+    "privacy",
+    "wallet",
+    "mobile",
+    "peer-to-peer"
+  ],
+  "github": "citadel-tech/coinswap",
+  "logo": "citadel-tech",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recgZYutTRRQwP3Ci",
+  "chat": {
+    "label": "Matrix: #coinswap:matrix.org"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Encrypted transport with BIP324",
+      "track": "developer",
+      "summary": "Encrypt and authenticate maker and taker messages by default."
+    },
+    {
+      "title": "Kotlin wallet, Electrum sync and address-pool privacy",
+      "track": "developer",
+      "summary": "Give mobile takers a private light sync path, then prove it in an Android app."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "BDK wallet infrastructure",
+        "students": 2
+      },
+      {
+        "title": "Sync the taker with compact block filters",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Event loop library for efficient I/O",
+        "students": 1
+      },
+      {
+        "title": "Wallet encryption and backup",
+        "students": 1
+      },
+      {
+        "title": "Fix the taker private key handover exploit",
+        "students": 1
+      }
+    ]
+  }
+}

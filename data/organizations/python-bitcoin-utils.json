@@ -1,0 +1,25 @@
+{
+  "name": "python-bitcoin-utils",
+  "short": "Py",
+  "area": "node",
+  "description": "A Python library for learning and scripting Bitcoin transactions.",
+  "stack": [
+    "Python"
+  ],
+  "topics": [
+    "library",
+    "scripting",
+    "education"
+  ],
+  "github": "karask/python-bitcoin-utils",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Bitcoin block parser",
+        "students": 1
+      }
+    ]
+  }
+}

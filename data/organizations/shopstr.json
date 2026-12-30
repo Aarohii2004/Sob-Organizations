@@ -1,0 +1,68 @@
+{
+  "name": "Shopstr",
+  "short": "Sh",
+  "area": "nostr",
+  "description": "A Nostr marketplace where people trade with bitcoin.",
+  "stack": [
+    "TypeScript",
+    "React",
+    "Nostr",
+    "Design"
+  ],
+  "topics": [
+    "marketplace",
+    "web",
+    "payments",
+    "testing",
+    "AI agents"
+  ],
+  "github": "shopstr-eng/shopstr",
+  "logo": "shopstr-eng",
+  "website": "https://shopstr.store",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rectcqBkZ730Gv0K1",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.gg/gNh3tgByj2"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Mobile-first buyer experience",
+      "track": "designer",
+      "summary": "Fix checkout, sign-up and zoom on phones in small tested changes."
+    },
+    {
+      "title": "Search and reporting",
+      "track": "developer",
+      "summary": "Relay-side search and a standard way to report bad listings."
+    },
+    {
+      "title": "Close the CI test gap",
+      "track": "developer",
+      "summary": "Run the existing tests on every PR and cover the risky paths."
+    },
+    {
+      "title": "Read-only MCP server",
+      "track": "developer",
+      "summary": "Let agents browse listings without touching wallets or checkout."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "Nodeless merchant",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Payment escrow and processing",
+        "students": 1
+      },
+      {
+        "title": "BOLT12 and Greenlight integration",
+        "students": 1
+      }
+    ]
+  }
+}

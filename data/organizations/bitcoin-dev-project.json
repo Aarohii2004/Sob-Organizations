@@ -1,0 +1,29 @@
+{
+  "name": "Bitcoin Dev Project",
+  "short": "DP",
+  "area": "learn",
+  "description": "Guides, issues and tools for people starting in Bitcoin development.",
+  "stack": [
+    "TypeScript",
+    "React",
+    "Design"
+  ],
+  "topics": [
+    "education",
+    "developer tools",
+    "web"
+  ],
+  "github": "bitcoin-dev-project/bitcoin-dev-project",
+  "logo": "bitcoin-dev-project",
+  "website": "https://bitcoindevs.xyz",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2025": [
+      {
+        "title": "Brand update",
+        "students": 1
+      }
+    ]
+  }
+}

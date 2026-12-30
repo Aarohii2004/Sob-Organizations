@@ -1,0 +1,43 @@
+{
+  "name": "nostream",
+  "short": "ns",
+  "area": "nostr",
+  "description": "A Nostr relay written in TypeScript on PostgreSQL.",
+  "stack": [
+    "TypeScript",
+    "Nostr"
+  ],
+  "topics": [
+    "relay",
+    "networking",
+    "database",
+    "moderation",
+    "performance"
+  ],
+  "github": "cameri/nostream",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec83ONqZW5nz0c3E",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Local-first sync and performance engine",
+      "track": "developer",
+      "summary": "Full-text search, LAN gossip and negentropy sync between relays."
+    },
+    {
+      "title": "Provisioning and access engine",
+      "track": "developer",
+      "summary": "Authentication, protected events, access tiers and a live admin API."
+    },
+    {
+      "title": "Moderation and discovery engine",
+      "track": "developer",
+      "summary": "Web of Trust filtering and proof-of-work that adapts to load."
+    },
+    {
+      "title": "DVM orchestrator and billing gateway",
+      "track": "developer",
+      "summary": "Route paid compute jobs to workers and settle over Lightning."
+    }
+  ],
+  "projects": {}
+}

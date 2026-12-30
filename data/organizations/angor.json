@@ -1,0 +1,45 @@
+{
+  "name": "Angor",
+  "short": "An",
+  "area": "p2p",
+  "description": "Decentralized project funding on Bitcoin. Listed as Blockcore in 2024.",
+  "stack": [
+    "C#",
+    "Design"
+  ],
+  "topics": [
+    "crowdfunding",
+    "web",
+    "indexing",
+    "user interface"
+  ],
+  "github": "block-core/angor",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Content creation for Angor",
+        "students": 2
+      },
+      {
+        "title": "Move the indexer from MongoDB to PostgreSQL",
+        "students": 1
+      },
+      {
+        "title": "PSBT support in the wallet extension",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Liquid Network integration",
+        "students": 1
+      },
+      {
+        "title": "Improve UI and UX of the funding protocol",
+        "students": 1
+      }
+    ]
+  }
+}

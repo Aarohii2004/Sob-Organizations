@@ -1,0 +1,28 @@
+{
+  "name": "Mempool.space",
+  "short": "Me",
+  "area": "learn",
+  "description": "The block explorer that shows waiting transactions as blocks.",
+  "stack": [
+    "TypeScript",
+    "Rust"
+  ],
+  "topics": [
+    "block explorer",
+    "web",
+    "visualization"
+  ],
+  "github": "mempool/mempool",
+  "logo": "mempool",
+  "website": "https://mempool.space",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Lightning Network explorer",
+        "students": 2
+      }
+    ]
+  }
+}

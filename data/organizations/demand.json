@@ -1,0 +1,55 @@
+{
+  "name": "Demand",
+  "short": "De",
+  "area": "mining",
+  "description": "A mining pool built entirely on Stratum V2.",
+  "stack": [
+    "Rust",
+    "TypeScript",
+    "React",
+    "Design"
+  ],
+  "topics": [
+    "mining pool",
+    "dashboard",
+    "stratum v2",
+    "web"
+  ],
+  "github": "demand-open-source/demand-cli",
+  "logo": "demand-open-source",
+  "website": "https://www.dmnd.work",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recj8Esnt1dxg39IA",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/+nTi2Aozp5hY0NzU0"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Miner dashboard: UI and UX",
+      "track": "designer",
+      "summary": "Design every screen and state for the miner dashboard, light and dark."
+    },
+    {
+      "title": "Miner dashboard: frontend",
+      "track": "developer",
+      "summary": "Build those screens on the sv2-ui codebase with live data."
+    }
+  ],
+  "projects": {
+    "2025": [
+      {
+        "title": "Support for multiple upstreams",
+        "students": 1
+      },
+      {
+        "title": "Transaction selection dashboard",
+        "students": 1
+      },
+      {
+        "title": "Transparency system for the pool proxy",
+        "students": 1
+      }
+    ]
+  }
+}

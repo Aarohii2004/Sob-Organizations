@@ -1,0 +1,51 @@
+{
+  "name": "Caravan",
+  "short": "Ca",
+  "area": "wallet",
+  "description": "A stateless multisig coordinator that runs in the browser.",
+  "stack": [
+    "TypeScript",
+    "React",
+    "Design"
+  ],
+  "topics": [
+    "multisig",
+    "web",
+    "wallet",
+    "dashboard"
+  ],
+  "github": "caravan-bitcoin/caravan",
+  "logo": "caravan-bitcoin",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Redesign for a stateless coordinator",
+        "students": 1
+      },
+      {
+        "title": "Multisig wallet health R&D",
+        "students": 1
+      },
+      {
+        "title": "Fee bumping support",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Improve testing",
+        "students": 1
+      },
+      {
+        "title": "Wallet health dashboard in the coordinator",
+        "students": 1
+      },
+      {
+        "title": "QR code interactions",
+        "students": 1
+      }
+    ]
+  }
+}

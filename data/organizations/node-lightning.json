@@ -1,0 +1,24 @@
+{
+  "name": "node-lightning",
+  "short": "nl",
+  "area": "ln",
+  "description": "Lightning protocol implementation for Node.js.",
+  "stack": [
+    "TypeScript"
+  ],
+  "topics": [
+    "Lightning node",
+    "library"
+  ],
+  "github": "altangent/node-lightning",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Node.js implementation of Lightning",
+        "students": 1
+      }
+    ]
+  }
+}

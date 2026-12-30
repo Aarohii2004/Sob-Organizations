@@ -1,0 +1,36 @@
+{
+  "name": "Kern",
+  "short": "Ke",
+  "area": "wallet",
+  "description": "An experiment in air-gapped signing on the ESP32-P4 chip.",
+  "stack": [
+    "C",
+    "Design"
+  ],
+  "topics": [
+    "hardware",
+    "signing",
+    "embedded",
+    "user interface"
+  ],
+  "github": "odudex/Kern",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recjKf6mYGXX5iths",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/kern_custody"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Adaptive UI layout and themes",
+      "track": "developer",
+      "summary": "A layout and theme layer that fits different displays through configuration."
+    },
+    {
+      "title": "Icon and visual language system",
+      "track": "designer",
+      "summary": "Design the icon set and land it in the C codebase."
+    }
+  ],
+  "projects": {}
+}

@@ -1,0 +1,50 @@
+{
+  "name": "VLS",
+  "short": "VL",
+  "area": "ln",
+  "description": "Moves Lightning keys out of the node and checks every signing request.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "signing",
+    "security",
+    "Lightning node"
+  ],
+  "github": "lightning-signer",
+  "logo": "lightning-signer",
+  "website": "https://vls.tech",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recEbLI3P52EkOT11",
+  "chat": {
+    "label": "Matrix",
+    "url": "https://matrix.to/#/%23vls-summerofbitcoin:matrix.org"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Lightning signer inside an AWS Nitro Enclave",
+      "track": "developer",
+      "summary": "A working demo with the signer isolated in an enclave and the node outside."
+    }
+  ],
+  "projects": {
+    "2022": [
+      {
+        "title": "Embedded signer demo and UTXO set oracle",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Performance tuning",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Test coverage improvement",
+        "students": 1
+      }
+    ]
+  }
+}

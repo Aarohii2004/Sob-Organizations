@@ -1,0 +1,65 @@
+{
+  "name": "Braidpool",
+  "short": "Bp",
+  "area": "mining",
+  "description": "A peer-to-peer mining pool that orders shares in a braid, not a chain.",
+  "stack": [
+    "Rust",
+    "TypeScript",
+    "React",
+    "Python"
+  ],
+  "topics": [
+    "mining pool",
+    "dashboard",
+    "testing",
+    "peer-to-peer"
+  ],
+  "github": "braidpool/braidpool",
+  "logo": "braidpool",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec7nnl5CsMXRfEx6",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.gg/9GSymnjDYG"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Functional testing infrastructure",
+      "track": "developer",
+      "summary": "A Python framework to run nodes and test behaviour under controlled settings."
+    },
+    {
+      "title": "Genesis_KB",
+      "track": "developer",
+      "summary": "Turn conference videos into a searchable Bitcoin knowledge base."
+    },
+    {
+      "title": "Dashboard monitoring improvements",
+      "track": "developer",
+      "summary": "A backend service, plugin architecture and Docker setup for the dashboard."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "Channel based payouts",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Committed mempool",
+        "students": 3
+      },
+      {
+        "title": "Monitoring dashboard",
+        "students": 2
+      },
+      {
+        "title": "Initial bead download",
+        "students": 1
+      }
+    ]
+  }
+}

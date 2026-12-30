@@ -1,0 +1,28 @@
+{
+  "name": "Bitcoin Keeper",
+  "short": "BK",
+  "area": "wallet",
+  "description": "A multisig app focused on long-term storage and inheritance.",
+  "stack": [
+    "TypeScript",
+    "React Native",
+    "Design"
+  ],
+  "topics": [
+    "mobile",
+    "multisig",
+    "wallet",
+    "user interface"
+  ],
+  "github": "bithyve/bitcoin-keeper",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2025": [
+      {
+        "title": "Desktop app UX and UI",
+        "students": 1
+      }
+    ]
+  }
+}

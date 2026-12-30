@@ -1,0 +1,59 @@
+{
+  "name": "Alby",
+  "short": "Al",
+  "area": "wallet",
+  "description": "Browser and self-hosted tools that connect apps to a Lightning wallet.",
+  "stack": [
+    "TypeScript",
+    "React",
+    "Go",
+    "Design"
+  ],
+  "topics": [
+    "web",
+    "Lightning wallet",
+    "payments",
+    "browser extension"
+  ],
+  "github": "getAlby/hub",
+  "logo": "getAlby",
+  "website": "https://getalby.com",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Fix frontend issues and improve the design",
+        "students": 1
+      },
+      {
+        "title": "Content distribution proxy using LSAT",
+        "students": 1
+      },
+      {
+        "title": "Structured metadata for payments",
+        "students": 1
+      },
+      {
+        "title": "Rethink payment transaction lists",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "UI design for the extension and services",
+        "students": 1
+      },
+      {
+        "title": "Payment metadata tools and standards",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Improve the smaller Alby apps and tools",
+        "students": 2
+      }
+    ]
+  }
+}

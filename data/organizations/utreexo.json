@@ -1,0 +1,56 @@
+{
+  "name": "Utreexo",
+  "short": "Ut",
+  "area": "node",
+  "description": "An accumulator that lets a node validate Bitcoin without storing the whole UTXO set.",
+  "stack": [
+    "Go",
+    "Rust"
+  ],
+  "topics": [
+    "full node",
+    "utreexo",
+    "light client",
+    "visualization"
+  ],
+  "github": "utreexo/utreexod",
+  "logo": "utreexo",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Improvements to Utreexo",
+        "students": 1
+      },
+      {
+        "title": "Reviewing, testing and fixing issues",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Visualize Utreexo algorithms",
+        "students": 1
+      },
+      {
+        "title": "Benchmarks for the libutreexo library",
+        "students": 1
+      },
+      {
+        "title": "Rust Utreexo library",
+        "students": 1
+      },
+      {
+        "title": "Download blocks from multiple peers",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "New getcfilters message for utreexo roots",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "BitcoinJS",
+  "short": "JS",
+  "area": "node",
+  "description": "A JavaScript library for Bitcoin keys, scripts and transactions.",
+  "stack": [
+    "TypeScript",
+    "JavaScript"
+  ],
+  "topics": [
+    "library",
+    "web"
+  ],
+  "github": "bitcoinjs/bitcoinjs-lib",
+  "logo": "bitcoinjs",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "ES Modules support across the ecosystem",
+        "students": 1
+      }
+    ]
+  }
+}

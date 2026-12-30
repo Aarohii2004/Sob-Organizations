@@ -1,0 +1,130 @@
+{
+  "name": "Bitcoin Core",
+  "short": "Co",
+  "area": "node",
+  "description": "The reference implementation of the Bitcoin node and wallet.",
+  "stack": [
+    "C++",
+    "Python"
+  ],
+  "topics": [
+    "full node",
+    "wallet",
+    "peer-to-peer",
+    "consensus",
+    "testing",
+    "fuzzing"
+  ],
+  "github": "bitcoin/bitcoin",
+  "logo": "bitcoin",
+  "website": "https://bitcoincore.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recQOe7FvHYSrk6Ix",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Stop backdating locktimes in Replace-by-fee replacements",
+      "track": "developer",
+      "summary": "Keep a replacement transaction from using an older locktime than the original, which leaks which wallet made it."
+    }
+  ],
+  "projects": {
+    "2021": [
+      {
+        "title": "Reviewing, testing and fixing issues",
+        "students": 3
+      },
+      {
+        "title": "Refactoring, performance optimization and benchmarking",
+        "students": 2
+      },
+      {
+        "title": "bitcoin-qt GUI improvements",
+        "students": 2
+      },
+      {
+        "title": "USDT tracepoints and eBPF scripts",
+        "students": 1
+      },
+      {
+        "title": "Descriptor wallet performance",
+        "students": 1
+      },
+      {
+        "title": "Mempool and package relay",
+        "students": 1
+      },
+      {
+        "title": "Signet block re-org support and faucet fixes",
+        "students": 1
+      },
+      {
+        "title": "ChaCha20 fuzzing against the reference, BIP324",
+        "students": 1
+      },
+      {
+        "title": "Wallet RPC fee estimation",
+        "students": 1
+      },
+      {
+        "title": "Functional tests for feeler connections",
+        "students": 1
+      },
+      {
+        "title": "Mempool ancestor and descendant limit tests",
+        "students": 1
+      },
+      {
+        "title": "Profile guided optimization",
+        "students": 1
+      },
+      {
+        "title": "-nomempool option and orphan handling fuzz target",
+        "students": 1
+      },
+      {
+        "title": "Fuzz testing improvements",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Functional test for coin selection",
+        "students": 1
+      },
+      {
+        "title": "Transaction conflicts in simulaterawtransaction",
+        "students": 1
+      },
+      {
+        "title": "Fuzz target for txorphanage",
+        "students": 1
+      },
+      {
+        "title": "GUI for importing to the wallet",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Increase coverage of the wallet codebase",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Reviewing and testing improvements for Bitcoin Core",
+        "students": 1
+      },
+      {
+        "title": "peer-observer: anomaly detection and alerting for P2P events",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Improve fee rate precision in the CFeeRate class",
+        "students": 1
+      }
+    ]
+  }
+}

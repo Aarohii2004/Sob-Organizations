@@ -1,0 +1,38 @@
+{
+  "name": "Nostr Components",
+  "short": "NC",
+  "area": "nostr",
+  "description": "Embeddable widgets that put Nostr posts and zaps on any site.",
+  "stack": [
+    "TypeScript",
+    "Nostr"
+  ],
+  "topics": [
+    "web",
+    "browser extension",
+    "payments"
+  ],
+  "github": "saiy2k/nostr-components",
+  "website": "https://nostr-components.web.app",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec2rWDkLRl2e4vKt",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/+qOGo1CZUhhJhZGY1"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Like and zap buttons on X and YouTube",
+      "track": "developer",
+      "summary": "A browser extension that adds zaps without leaving the page."
+    }
+  ],
+  "projects": {
+    "2025": [
+      {
+        "title": "Embed Nostr content anywhere on the internet",
+        "students": 1
+      }
+    ]
+  }
+}

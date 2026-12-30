@@ -1,0 +1,25 @@
+{
+  "name": "Cryptoanarchy Debian",
+  "short": "CD",
+  "area": "learn",
+  "description": "A Debian repository for installing Bitcoin services cleanly.",
+  "stack": [
+    "Bash",
+    "Rust"
+  ],
+  "topics": [
+    "packaging",
+    "infrastructure"
+  ],
+  "github": "Kixunil/cryptoanarchy-deb-repo-builder",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Guide, CI and new packages",
+        "students": 1
+      }
+    ]
+  }
+}

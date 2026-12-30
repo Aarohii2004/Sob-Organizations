@@ -1,0 +1,31 @@
+{
+  "name": "Hexawallet",
+  "short": "Hx",
+  "area": "wallet",
+  "description": "BitHyve's earlier mobile wallet for beginners.",
+  "stack": [
+    "TypeScript",
+    "React Native",
+    "Design"
+  ],
+  "topics": [
+    "mobile",
+    "wallet",
+    "user interface"
+  ],
+  "github": "bithyve/hexa",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Chat-like interface between wallets",
+        "students": 3
+      },
+      {
+        "title": "Identify owners by hashed phone number",
+        "students": 2
+      }
+    ]
+  }
+}

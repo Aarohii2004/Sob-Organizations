@@ -1,0 +1,35 @@
+{
+  "name": "Flotilla",
+  "short": "Ft",
+  "area": "nostr",
+  "description": "A Discord-like Nostr client where each relay is a community.",
+  "stack": [
+    "TypeScript",
+    "Svelte",
+    "Nostr",
+    "Design"
+  ],
+  "topics": [
+    "chat",
+    "communities",
+    "web",
+    "user interface"
+  ],
+  "github": "coracle-social/flotilla",
+  "website": "https://flotilla.social",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=reckQdzfi9LNEYUZp",
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Feature development",
+      "track": "developer",
+      "summary": "Test two markets and make the app friendlier for casual users and organizers."
+    },
+    {
+      "title": "Usability testing and UX research",
+      "track": "designer",
+      "summary": "Research with real communities to guide what gets built."
+    }
+  ],
+  "projects": {}
+}

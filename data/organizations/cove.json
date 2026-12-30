@@ -1,0 +1,48 @@
+{
+  "name": "Cove",
+  "short": "Cv",
+  "area": "wallet",
+  "description": "A simple mobile Bitcoin wallet built on BDK.",
+  "stack": [
+    "Rust",
+    "Swift",
+    "Kotlin"
+  ],
+  "topics": [
+    "mobile",
+    "wallet",
+    "multisig",
+    "privacy"
+  ],
+  "github": "bitcoinppl/cove",
+  "website": "https://covebitcoinwallet.com",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recohpy6ltCMOg203",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.gg/6T4yFV4T"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Watch-only multisig descriptors",
+      "track": "developer",
+      "summary": "Parse multisig descriptors so people can monitor balances from a phone."
+    },
+    {
+      "title": "SATSCARD support",
+      "track": "developer",
+      "summary": "Extend the tap-card layer with slot handling, import and guidance."
+    },
+    {
+      "title": "RBF and CPFP fee bumping",
+      "track": "developer",
+      "summary": "Let people speed up stuck payments, with a clear mobile flow."
+    },
+    {
+      "title": "Sender-side PayJoin",
+      "track": "developer",
+      "summary": "Upgrade a normal send to a PayJoin when the receiver supports it."
+    }
+  ],
+  "projects": {}
+}

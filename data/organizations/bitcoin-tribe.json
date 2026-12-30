@@ -1,0 +1,33 @@
+{
+  "name": "Bitcoin Tribe",
+  "short": "BT",
+  "area": "wallet",
+  "description": "A social wallet from the BitHyve team.",
+  "stack": [
+    "TypeScript",
+    "React Native",
+    "Design"
+  ],
+  "topics": [
+    "mobile",
+    "wallet",
+    "user interface"
+  ],
+  "github": "bithyve/bitcoin-tribe",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2023": [
+      {
+        "title": "Mobile UI automation",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Brand identity for Bitcoin Tribe",
+        "students": 1
+      }
+    ]
+  }
+}

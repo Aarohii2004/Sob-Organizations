@@ -1,0 +1,46 @@
+{
+  "name": "Rust miniscript",
+  "short": "Rm",
+  "area": "node",
+  "description": "Rust tooling for writing, analysing and composing Bitcoin spending policies.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "scripting",
+    "taproot",
+    "cryptography"
+  ],
+  "github": "rust-bitcoin/rust-miniscript",
+  "logo": "rust-bitcoin",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Taproot support in rust-miniscript",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Tapscript compiler in miniscript",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "FSChaCha20 in rust-bitcoin",
+        "students": 1
+      },
+      {
+        "title": "Spend planning from available keys",
+        "students": 1
+      },
+      {
+        "title": "BIP370 (PSBT v2) in rust-bitcoin",
+        "students": 1
+      }
+    ]
+  }
+}

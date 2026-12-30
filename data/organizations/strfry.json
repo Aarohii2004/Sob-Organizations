@@ -1,0 +1,35 @@
+{
+  "name": "strfry",
+  "short": "sf",
+  "area": "nostr",
+  "description": "A high-performance Nostr relay in C++.",
+  "stack": [
+    "C++",
+    "Nostr"
+  ],
+  "topics": [
+    "relay",
+    "networking",
+    "performance"
+  ],
+  "github": "hoytech/strfry",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recaMNCoo65acWGWx",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/strfry_users"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Better AUTH support",
+      "track": "developer",
+      "summary": "Find the real use cases for NIP-42, then design, test and ship them."
+    },
+    {
+      "title": "Performance optimisation",
+      "track": "developer",
+      "summary": "Profile the relay under realistic load and raise throughput."
+    }
+  ],
+  "projects": {}
+}

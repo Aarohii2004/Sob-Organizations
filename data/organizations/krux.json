@@ -1,0 +1,34 @@
+{
+  "name": "Krux",
+  "short": "Kx",
+  "area": "wallet",
+  "description": "Open-source firmware that turns small camera boards into Bitcoin signers.",
+  "stack": [
+    "Python",
+    "MicroPython",
+    "Design"
+  ],
+  "topics": [
+    "hardware",
+    "signing",
+    "embedded",
+    "accessibility"
+  ],
+  "github": "selfcustody/krux",
+  "logo": "selfcustody",
+  "website": "https://selfcustody.github.io/krux/",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec2yFtD7D80xOFio",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/kern_custody"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Accessibility and readability audit",
+      "track": "designer",
+      "summary": "Audit legibility and navigation, then ship a prioritized set of fixes."
+    }
+  ],
+  "projects": {}
+}

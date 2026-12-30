@@ -1,0 +1,23 @@
+{
+  "name": "Here Comes Bitcoin",
+  "short": "HC",
+  "area": "learn",
+  "description": "Puppets, characters and playful media that explain Bitcoin.",
+  "stack": [
+    "Design"
+  ],
+  "topics": [
+    "creative media",
+    "education"
+  ],
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Creative contributors for the puppet project",
+        "students": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "Esplora",
+  "short": "Es",
+  "area": "learn",
+  "description": "Blockstream's open-source block explorer.",
+  "stack": [
+    "JavaScript",
+    "Rust"
+  ],
+  "topics": [
+    "block explorer",
+    "web"
+  ],
+  "github": "Blockstream/esplora",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Exploring the Lightning Network",
+        "students": 1
+      }
+    ]
+  }
+}

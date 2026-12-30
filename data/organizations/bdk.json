@@ -1,0 +1,101 @@
+{
+  "name": "BDK",
+  "short": "BD",
+  "area": "wallet",
+  "description": "A Rust library for building cross-platform Bitcoin wallets.",
+  "stack": [
+    "Rust",
+    "SQLite"
+  ],
+  "topics": [
+    "library",
+    "wallet",
+    "SDK",
+    "testing"
+  ],
+  "github": "bitcoindevkit/bdk",
+  "logo": "bitcoindevkit",
+  "website": "https://bitcoindevkit.org",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recJ7vM4c80aWxhJD",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.gg/dstn4dQ"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "CI for persistence and MSRV, plus issue triage",
+      "track": "developer",
+      "summary": "Catch data-format breaks on every PR and keep the issue list accurate."
+    },
+    {
+      "title": "Better wallet balance interface",
+      "track": "developer",
+      "summary": "Redesign the Balance API so trust, categories and filters make sense."
+    }
+  ],
+  "projects": {
+    "2021": [
+      {
+        "title": "Bech32 and Taproot support",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Refactor integration tests",
+        "students": 2
+      },
+      {
+        "title": "Improve coin selection",
+        "students": 1
+      },
+      {
+        "title": "API to derive child keys",
+        "students": 1
+      },
+      {
+        "title": "Backend for pruned nodes",
+        "students": 1
+      },
+      {
+        "title": "Mempool.space integration",
+        "students": 1
+      },
+      {
+        "title": "Descriptor improvements and spending policy APIs",
+        "students": 1
+      },
+      {
+        "title": "rust-hwi improvements",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Swift iOS demo wallet",
+        "students": 1
+      },
+      {
+        "title": "Payjoin support",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Make the bitcoind RPC module work with a pruned node",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Alternative storage backend using redb",
+        "students": 1
+      },
+      {
+        "title": "Replace reqwest with async-minreq in the Esplora client",
+        "students": 1
+      }
+    ]
+  }
+}

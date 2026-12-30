@@ -1,0 +1,37 @@
+{
+  "name": "libsecp256k1",
+  "short": "k1",
+  "area": "node",
+  "description": "The elliptic curve library that Bitcoin signatures depend on.",
+  "stack": [
+    "C"
+  ],
+  "topics": [
+    "cryptography",
+    "signatures",
+    "testing"
+  ],
+  "github": "bitcoin-core/secp256k1",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Test coverage, readable errors and CSV benchmark output",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Batch verification interface",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "BIP340 adaptor signatures module for libsecp256k1-zkp",
+        "students": 1
+      }
+    ]
+  }
+}

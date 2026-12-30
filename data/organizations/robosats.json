@@ -1,0 +1,37 @@
+{
+  "name": "RoboSats",
+  "short": "Ro",
+  "area": "p2p",
+  "description": "Private peer-to-peer exchange over Tor, with robot avatars.",
+  "stack": [
+    "Python",
+    "TypeScript",
+    "Design"
+  ],
+  "topics": [
+    "peer-to-peer trading",
+    "privacy",
+    "desktop",
+    "user interface"
+  ],
+  "github": "RoboSats/robosats",
+  "logo": "RoboSats",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2024": [
+      {
+        "title": "Private P2P on-chain pipeline",
+        "students": 2
+      },
+      {
+        "title": "Torified desktop app",
+        "students": 1
+      },
+      {
+        "title": "UI and UX design",
+        "students": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "P2Pool",
+  "short": "P2",
+  "area": "mining",
+  "description": "A new take on the original decentralized mining pool.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "mining pool",
+    "peer-to-peer",
+    "simulation",
+    "networking"
+  ],
+  "github": "p2poolv2/p2poolv2",
+  "logo": "p2poolv2",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2025": [
+      {
+        "title": "NS3 simulation of the sharechain with uncles",
+        "students": 1
+      },
+      {
+        "title": "DoS prevention for the networking stack",
+        "students": 1
+      },
+      {
+        "title": "Atomic swap from P2Pool to Ark",
+        "students": 1
+      }
+    ]
+  }
+}

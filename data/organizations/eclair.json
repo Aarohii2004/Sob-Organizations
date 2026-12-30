@@ -1,0 +1,32 @@
+{
+  "name": "Eclair",
+  "short": "Ec",
+  "area": "ln",
+  "description": "ACINQ's Lightning node, written in Scala.",
+  "stack": [
+    "Scala",
+    "Kotlin"
+  ],
+  "topics": [
+    "Lightning node",
+    "command line",
+    "monitoring"
+  ],
+  "github": "ACINQ/eclair",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Node monitoring",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Make eclair-cli awesome",
+        "students": 1
+      }
+    ]
+  }
+}

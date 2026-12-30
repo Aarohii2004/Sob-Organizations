@@ -1,0 +1,63 @@
+{
+  "name": "LND",
+  "short": "LN",
+  "area": "ln",
+  "description": "A widely deployed Lightning node written in Go.",
+  "stack": [
+    "Go"
+  ],
+  "topics": [
+    "Lightning node",
+    "routing",
+    "watchtower",
+    "fuzzing"
+  ],
+  "github": "lightningnetwork/lnd",
+  "logo": "lightningnetwork",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2021": [
+      {
+        "title": "Keysend payments without invoices",
+        "students": 1
+      },
+      {
+        "title": "v0.14 release work and watchtowers",
+        "students": 1
+      },
+      {
+        "title": "App to send and receive with LND nodes",
+        "students": 1
+      }
+    ],
+    "2022": [
+      {
+        "title": "Improve the wallet kit",
+        "students": 1
+      },
+      {
+        "title": "Watchtower insights",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Optimized neutrino sync",
+        "students": 1
+      }
+    ],
+    "2024": [
+      {
+        "title": "Distributed mission control",
+        "students": 1
+      }
+    ],
+    "2025": [
+      {
+        "title": "Continuous fuzzing for LND",
+        "students": 1
+      }
+    ]
+  }
+}

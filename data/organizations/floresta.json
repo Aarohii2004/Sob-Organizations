@@ -1,0 +1,53 @@
+{
+  "name": "Floresta",
+  "short": "Fl",
+  "area": "node",
+  "description": "A lightweight Bitcoin full node in Rust, built on Utreexo.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "full node",
+    "light client",
+    "utreexo",
+    "peer-to-peer",
+    "testing"
+  ],
+  "github": "getfloresta/Floresta",
+  "logo": "getfloresta",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=rec8kxSsKA12LeXha",
+  "chat": {
+    "label": "Discord",
+    "url": "https://discord.com/invite/5Wj8fjjS93"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "Relay policy for floresta-mempool",
+      "track": "developer",
+      "summary": "Add fee, size and standardness checks before a transaction is accepted and relayed."
+    },
+    {
+      "title": "Failpoint-driven resilience testing",
+      "track": "developer",
+      "summary": "Inject disk failures and hostile simulated peers, then assert the node still behaves."
+    },
+    {
+      "title": "Error handling overhaul",
+      "track": "developer",
+      "summary": "Replace unwraps and lost context with typed, layered errors across the crates."
+    }
+  ],
+  "projects": {
+    "2024": [
+      {
+        "title": "Move Floresta from async-std to tokio",
+        "students": 2
+      },
+      {
+        "title": "Improve Floresta's testing",
+        "students": 1
+      }
+    ]
+  }
+}

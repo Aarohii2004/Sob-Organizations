@@ -1,0 +1,42 @@
+{
+  "name": "Stable Channels",
+  "short": "SC",
+  "area": "ln",
+  "description": "Self-custodial dollar balances held inside Lightning channels.",
+  "stack": [
+    "Rust",
+    "Swift",
+    "Kotlin"
+  ],
+  "topics": [
+    "mobile",
+    "wallet",
+    "payments",
+    "stable balances"
+  ],
+  "github": "toneloc/stable-channels",
+  "official2026": "https://www.summerofbitcoin.org/2026-org-details?recordId=recZnSrEoll97poLo",
+  "chat": {
+    "label": "Telegram",
+    "url": "https://t.me/+jvZKrdM6XZFjZGMx"
+  },
+  "in2026": true,
+  "ideas2026": [
+    {
+      "title": "iOS wallet",
+      "track": "developer",
+      "summary": "Take the existing app from early stage to reliable with real bitcoin."
+    },
+    {
+      "title": "Android wallet",
+      "track": "developer",
+      "summary": "Get core flows working end to end across a range of devices."
+    },
+    {
+      "title": "Server and LSP",
+      "track": "developer",
+      "summary": "Harden the LSP, add an operator dashboard and package it for Umbrel."
+    }
+  ],
+  "projects": {}
+}

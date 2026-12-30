@@ -1,0 +1,43 @@
+{
+  "name": "The Eye of Satoshi",
+  "short": "Ey",
+  "area": "ln",
+  "description": "A Lightning watchtower that guards channels while you are offline.",
+  "stack": [
+    "Rust"
+  ],
+  "topics": [
+    "watchtower",
+    "security",
+    "database"
+  ],
+  "github": "talaia-labs/rust-teos",
+  "in2026": false,
+  "ideas2026": [],
+  "projects": {
+    "2022": [
+      {
+        "title": "Support different SQL engines",
+        "students": 1
+      },
+      {
+        "title": "Lightning as a transport",
+        "students": 1
+      }
+    ],
+    "2023": [
+      {
+        "title": "Accountable and non-accountable modes",
+        "students": 1
+      },
+      {
+        "title": "Web GUI for teosd",
+        "students": 1
+      },
+      {
+        "title": "Support different SQL engines",
+        "students": 1
+      }
+    ]
+  }
+}

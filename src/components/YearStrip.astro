@@ -1,0 +1,13 @@
+---
+import { LATEST, SUMMERS } from "../lib/constants";
+import type { LoadedOrg } from "../lib/load";
+import { plural, studentsIn, tookPart } from "../lib/orgs";
+
+const { org } = Astro.props as { org: LoadedOrg };
+const years = [...SUMMERS].reverse();
+const label = years.filter((y) => tookPart(org.data, y)).map((y) => (y === LATEST ? `${y}: took part` : `${y}: ${plural(studentsIn(org.data, y), "project")}`)).join(", ");
+---
+<div class="yrs" role="img" aria-label={label} style={`--k:var(--${org.data.area})`}>
+  {years.map((y) => <i class:list={{ y: tookPart(org.data, y), dk: org.data.area === "wallet" }}>{tookPart(org.data, y) && (y === LATEST ? "✓" : studentsIn(org.data, y))}</i>)}
+  {years.map((y) => <span>’{y % 100}</span>)}
+</div>

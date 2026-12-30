@@ -1,0 +1,71 @@
+---
+import { AREAS, AREA_IDS, LATEST, NEXT_OPENING, SUMMERS } from "../lib/constants";
+import type { LoadedOrg } from "../lib/load";
+import { plural, studentsIn, tookPart } from "../lib/orgs";
+import { treemap } from "../lib/treemap";
+import Nav from "./Nav.astro";
+
+const { orgs } = Astro.props as { orgs: LoadedOrg[] };
+
+// Projects per org aren't published for the latest summer, so those tiles use idea counts.
+const size = (o: LoadedOrg, y: number) => (y === LATEST ? Math.max(1, o.data.ideas2026.length) : studentsIn(o.data, y));
+
+// Labels are chosen for the smallest block (about 312px inside), so they fit at every size.
+const fits = (name: string, w: number, h: number) => name.length * 6.9 + 6 < w * 3.12 && h > 5.5;
+
+const blocks = SUMMERS.map((year) => {
+  const here = orgs.filter((o) => tookPart(o.data, year));
+  const areas = AREA_IDS.map((area) => ({ area, list: here.filter((o) => o.data.area === area) }));
+  const total = (list: LoadedOrg[]) => list.reduce((n, o) => n + size(o, year), 0);
+  const tiles = treemap(areas, (a) => total(a.list), 0, 0, 100, 100)
+    .flatMap((r) => treemap(r.item.list, (o) => size(o, year), r.x, r.y, r.w, r.h));
+  const ideas = here.reduce((n, o) => n + o.data.ideas2026.length, 0);
+  return { year, tiles, note: `${plural(here.length, "org")}, ${year === LATEST ? plural(ideas, "idea") : plural(total(here), "project")}` };
+});
+
+const what = (o: LoadedOrg, y: number) =>
+  y === LATEST ? (o.data.ideas2026.length ? plural(o.data.ideas2026.length, "idea") : "took part, no ideas listed") : plural(studentsIn(o.data, y), "project");
+---
+<header id="top">
+  <Nav search={false} />
+  <div class="lead">
+    <h1>Every Summer of Bitcoin org, block by block</h1>
+    <p>Each summer is a block. Each tile is an organization, sized by its student projects. Pick a tile to see what people built there and what it wanted next.</p>
+  </div>
+  <div class="chain" id="chain" tabindex="0" role="region" aria-label="Summers as blocks, newest first">
+    <div class="block next">
+      <div class="bh">{LATEST + 1}</div>
+      <div class="face">
+        <b>Not mined yet</b>
+        <span>{NEXT_OPENING.estimate ? "Dates aren't announced yet. If applications open on 1 February again:" : "Applications open in"}</span>
+        <span class="count" data-countdown={NEXT_OPENING.date}>1 February 2027</span>
+        <a class="btn" href="#timeline">See the calendar</a>
+      </div>
+    </div>
+    {blocks.map(({ year, tiles, note }) => (
+      <div class="block">
+        <button class="bh" data-group="summer" data-value={year} aria-pressed="false" title={`Show only ${year}`}>{year}<span>{note}</span></button>
+        <div class="face">
+          {tiles.map(({ item: o, x, y, w, h }) => (
+            <a
+              class:list={["tile", { dk: o.data.area === "wallet" }]}
+              tabindex="-1"
+              href={`/organizations/${o.id}/`}
+              data-org={o.id}
+              data-tip={`${o.data.name}: ${what(o, year)} in ${year}`}
+              aria-label={`${o.data.name}, ${year}`}
+              style={`--k:var(--${o.data.area});left:calc(${x.toFixed(3)}% + 1px);top:calc(${y.toFixed(3)}% + 1px);width:calc(${w.toFixed(3)}% - 2px);height:calc(${h.toFixed(3)}% - 2px)`}
+            >{fits(o.data.name, w, h) ? o.data.name : o.data.short}</a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="under">
+    <div class="wrap">
+      {AREA_IDS.map((a) => <button class="chip" data-group="area" data-value={a} aria-pressed="false"><span class="dot" style={`--k:var(--${a})`} />{AREAS[a]}</button>)}
+    </div>
+    <small>{LATEST} tiles are sized by listed ideas, because projects per org aren't published yet. Unofficial, made by the community.</small>
+  </div>
+  <div class="tip" id="tip" hidden></div>
+</header>

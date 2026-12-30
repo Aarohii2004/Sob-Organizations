@@ -1,0 +1,28 @@
+---
+import { AREAS } from "../lib/constants";
+import type { LoadedOrg } from "../lib/load";
+import { plural } from "../lib/orgs";
+import Mono from "./Mono.astro";
+import YearStrip from "./YearStrip.astro";
+
+const { org } = Astro.props as { org: LoadedOrg };
+const { data, id, stats } = org;
+---
+<article class="card" data-id={id}>
+  <div class="ct">
+    <Mono org={org} />
+    <div><a href={`/organizations/${id}/`}>{data.name}</a><small>{AREAS[data.area]}</small></div>
+  </div>
+  <p>{data.description}</p>
+  <YearStrip org={org} />
+  <div class="wrap">
+    {data.stack.map((s) => <span class="tag">{s}</span>)}
+    {data.topics.slice(0, 3).map((t) => <span class="tag soft">{t}</span>)}
+    {data.ideas2026.length > 0 && <span class="tag"><b>{plural(data.ideas2026.length, "idea")}</b> in 2026</span>}
+    {stats && <span class="tag">{plural(stats.stars, "star")}</span>}
+  </div>
+  <div class="cf">
+    <button data-save={id} aria-pressed="false" aria-label={`Shortlist ${data.name}`}>Shortlist</button>
+    <button data-compare={id} aria-pressed="false" aria-label={`Compare ${data.name}`}>Compare</button>
+  </div>
+</article>

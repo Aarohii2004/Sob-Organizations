@@ -1,0 +1,26 @@
+---
+import { FUNNEL_2026, PROGRAM } from "../lib/constants";
+const top = FUNNEL_2026[0][1];
+const rates = PROGRAM.map((p) => ({ ...p, rate: (p.selected / p.applicants) * 1000 }));
+const max = Math.max(...rates.map((r) => r.rate));
+const [, proposal] = FUNNEL_2026[2];
+const [, selected] = FUNNEL_2026[3];
+---
+<section class="band" id="odds">
+  <div class="in">
+    <h2>Reach the proposal round and the odds become 1 in {Math.round(proposal / selected)}</h2>
+    <p>In 2026, {top.toLocaleString("en-US")} people applied and {selected} got in. Most of the cut happened before anyone read a proposal.</p>
+    <div class="od">
+      <div>
+        <h3>The 2026 funnel</h3>
+        <p>People left at each stage</p>
+        {FUNNEL_2026.map(([label, n]) => <div class="r"><span>{label}</span><i style={`width:${(n / top) * 100}%`} /><b>{n.toLocaleString("en-US")}</b></div>)}
+      </div>
+      <div>
+        <h3>Selected per 1,000 applicants</h3>
+        <p>The rate rose as applications fell from 20,317 in 2022. No 2021 total was found.</p>
+        {rates.map((r) => <div class="r"><a href={r.source}>{r.year}</a><i style={`width:${(r.rate / max) * 100}%`} /><b>{r.approx ? `about ${Math.round(r.rate)}` : r.rate.toFixed(1)}</b></div>)}
+      </div>
+    </div>
+  </div>
+</section>

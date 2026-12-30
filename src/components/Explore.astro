@@ -1,0 +1,69 @@
+---
+import { AREAS, AREA_IDS, SUMMERS } from "../lib/constants";
+import { PICKS, sortOrgs, type Group } from "../lib/filter";
+import { hasStats, orgs, stackCounts, topicCounts } from "../lib/load";
+import Banner from "./Banner.astro";
+import FindWithAi from "./FindWithAi.astro";
+import OrgCard from "./OrgCard.astro";
+
+const SHOWN = 8;
+const byId = new Map(orgs.map((o) => [o.id, o]));
+const ordered = sortOrgs(orgs.map((o) => o.summary), "recent").map((s) => byId.get(s.id)!);
+
+const groups: { id: Group; title: string; options: { value: string; label: string; dot?: boolean }[] }[] = [
+  { id: "pick", title: "Quick picks", options: Object.entries(PICKS).map(([value, p]) => ({ value, label: p.label })) },
+  { id: "summer", title: "Summer", options: SUMMERS.map((y) => ({ value: String(y), label: String(y) })) },
+  { id: "area", title: "Area", options: AREA_IDS.map((a) => ({ value: a, label: AREAS[a], dot: true })) },
+  { id: "stack", title: "Stack", options: stackCounts.map(([s]) => ({ value: s, label: s })) },
+  { id: "topic", title: "Topic", options: topicCounts.map(([t]) => ({ value: t, label: t })) },
+];
+---
+<section class="band" id="explore">
+  <div class="in">
+    <h2>Find an organization</h2>
+    <div class="bar">
+      <input id="q" type="search" placeholder="Search orgs, projects, ideas, tech" aria-label="Search orgs, projects, ideas, tech" />
+      <select id="sort" aria-label="Sort by">
+        <option value="recent">Most recent first</option>
+        <option value="projects">Most student projects</option>
+        <option value="summers">Most summers</option>
+        <option value="ideas">Most ideas in 2026</option>
+        {hasStats && <option value="stars">Most GitHub stars</option>}
+        <option value="name">Name A to Z</option>
+      </select>
+      <button class="btn solid" id="ai-open">Find with AI</button>
+      <a class="btn" href="/compare/"><span>Compare (<span data-count-of="compare">0</span>)</span></a>
+      <a class="btn" href="/shortlist/"><span>Shortlist (<span data-count-of="saved">0</span>)</span></a>
+    </div>
+    <div class="ex">
+      <details id="fil" open>
+        <summary>Filters</summary>
+        {groups.map((g) => (
+          <fieldset data-filter={g.id}>
+            <legend>{g.title}</legend>
+            {g.options.length > SHOWN && <input class="find" type="search" id={`find-${g.id}`} placeholder={`Search ${g.title.toLowerCase()}s`} aria-label={`Search ${g.title.toLowerCase()}s`} />}
+            <div class:list={{ two: g.id === "summer" }}>
+              {g.options.map((o, i) => (
+                <label hidden={i >= SHOWN}>
+                  <input type="checkbox" data-group={g.id} data-value={o.value} />
+                  {o.dot && <span class="dot" style={`--k:var(--${o.value})`} />}
+                  <span>{o.label}</span>
+                  <span data-count></span>
+                </label>
+              ))}
+            </div>
+            {g.options.length > SHOWN && <button class="more" data-more={g.id} aria-expanded="false" data-all={`Show all ${g.options.length}`}>Show all {g.options.length}</button>}
+          </fieldset>
+        ))}
+      </details>
+      <div>
+        <Banner />
+        <div class="stat"><b id="count" aria-live="polite">{orgs.length} organizations since 2021</b><button id="clear" hidden>Clear filters</button></div>
+        <div class="grid" id="grid">{ordered.map((org) => <OrgCard org={org} />)}</div>
+        <div class="none" id="none" hidden>Nothing matches all of these. Remove a filter or try a shorter search.</div>
+        <div id="tray" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+<FindWithAi />

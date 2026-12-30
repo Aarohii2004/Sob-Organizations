@@ -1,0 +1,21 @@
+---
+import Explore from "../components/Explore.astro";
+import Hero from "../components/Hero.astro";
+import MatchMe from "../components/MatchMe.astro";
+import Odds from "../components/Odds.astro";
+import OrgDataJson from "../components/OrgDataJson.astro";
+import Timeline from "../components/Timeline.astro";
+import Base from "../layouts/Base.astro";
+import { orgs, stackCounts } from "../lib/load";
+---
+<Base title="SoB Explorer: Summer of Bitcoin organizations, projects and ideas" description={`Search ${orgs.length} Summer of Bitcoin organizations from 2021 to 2026. See past student projects, 2026 ideas and selection odds, and find an org that fits your stack.`}>
+  <Hero orgs={orgs} />
+  <main id="main">
+    <Explore />
+    <MatchMe stacks={stackCounts.map(([s]) => s)} />
+    <Odds />
+    <Timeline />
+  </main>
+  <OrgDataJson />
+  <script src="../scripts/home.ts"></script>
+</Base>

@@ -1,0 +1,5 @@
+---
+import { orgs } from "../lib/load";
+const json = JSON.stringify(orgs.map((o) => o.summary)).replace(/</g, "\\u003c");
+---
+<script id="data" type="application/json" is:inline set:html={json} />

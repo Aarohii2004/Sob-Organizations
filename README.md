@@ -79,7 +79,7 @@ Orgs, ideas and project titles come from the official [2026 organizations](https
 - Descriptions, idea summaries, stack and topic tags are written for this site.
 - Student names are left out on purpose.
 - Projects are counted from the listed entries. The official year totals differ by one in 2021 (49, listed 50) and 2024 (52, listed 51).
-- Mostro is in the 2026 results but not on the official org page, so it has no ideas here.
+- Mostro is in the [2026 results](https://blog.summerofbitcoin.org/summer-of-bitcoin-2026-announcing-the-next-generation-of-bitcoin-builders/) but not on the official org page, so it has no ideas here.
 - Some 2022 entries list several ideas at once. The one that fits the org is kept.
 
 ## License

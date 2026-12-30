@@ -6,7 +6,7 @@ import { orgs } from "../lib/load";
 const projects = orgs.reduce((n, o) => n + o.summary.projects, 0);
 const ideas = orgs.reduce((n, o) => n + o.data.ideas2026.length, 0);
 ---
-<Base title="About the data | SoB Explorer" description="Where the organizations, projects and ideas on SoB Explorer come from, and what to keep in mind when you use them.">
+<Base title="About the data | SoB Organizations" description="Where the organizations, projects and ideas on SoB Organizations come from, and what to keep in mind when you use them.">
   <PageHead title="About the data" crumb="About"><p>{orgs.length} orgs, {projects} student projects and {ideas} ideas from six summers.</p></PageHead>
   <main class="band prose" id="main"><div class="in">
     <h2>Why this site exists</h2>

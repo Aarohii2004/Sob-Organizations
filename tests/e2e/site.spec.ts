@@ -377,6 +377,19 @@ test("the header fits on one line at desktop and tablet widths", async ({ page }
   }
 });
 
+test("the list uses the whole window on a wide screen", async ({ page }) => {
+  for (const [width, columns] of [[1366, 3], [1850, 4]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const cards = await page.locator(visibleCards).evaluateAll((all) => all.map((card) => { const box = card.getBoundingClientRect(); return { top: Math.round(box.top), right: Math.round(box.right) }; }));
+    const row = cards.filter((card) => card.top === cards[0].top);
+    expect(row, `${width}px`).toHaveLength(columns);
+    const left = await page.locator("#q").evaluate((el) => Math.round(el.getBoundingClientRect().left));
+    expect(left).toBeLessThan(45);
+    expect(await page.evaluate(() => document.documentElement.clientWidth) - row.at(-1)!.right).toBeLessThan(45);
+  }
+});
+
 test("cards in a row line up", async ({ page }) => {
   await page.goto("/");
   const rows = await page.locator(visibleCards).evaluateAll((cards) => {

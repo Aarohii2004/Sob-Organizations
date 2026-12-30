@@ -144,8 +144,28 @@ test("the theme follows the device until you choose", async ({ page }) => {
 async function visit(page: Page, name: RegExp) {
   const menu = page.locator("[data-menu]");
   if (await menu.isVisible()) await menu.click();
-  await page.locator(".nav").getByRole("link", { name }).click();
+  const link = page.locator(".nav a").filter({ hasText: name });
+  if (!(await link.isVisible())) await page.locator(".drop").filter({ has: page.locator("a").filter({ hasText: name }) }).locator("summary").click();
+  await link.click();
 }
+
+test("header dropdowns open one at a time and close on Escape or a click elsewhere", async ({ page }) => {
+  await page.goto("/odds/");
+  const menu = page.locator("[data-menu]");
+  if (await menu.isVisible()) await menu.click();
+  const [works, about] = [page.locator(".drop").first(), page.locator(".drop").last()];
+  await works.locator("summary").click();
+  await expect(works.getByRole("link", { name: "Calendar" })).toBeVisible();
+  await about.locator("summary").click();
+  await expect(about.getByRole("link", { name: "Contact" })).toBeVisible();
+  await expect(works).not.toHaveAttribute("open");
+  await page.keyboard.press("Escape");
+  await expect(about).not.toHaveAttribute("open");
+  await expect(about.locator("summary")).toBeFocused();
+  await works.locator("summary").click();
+  await page.locator("h1").click();
+  await expect(works).not.toHaveAttribute("open");
+});
 
 test("header links change page without a reload and show where you are", async ({ page }) => {
   await page.goto("/");

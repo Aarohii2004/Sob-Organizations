@@ -7,7 +7,7 @@ const { search = true } = Astro.props as { search?: boolean };
 type Link = { href: string; text: string; list?: "compare" | "saved" };
 type Group = { text: string; links: Link[] };
 const items: (Link | Group)[] = [
-  { href: "/organizations/", text: "Organizations" },
+  { href: "/", text: "Organizations" },
   { href: "/match/", text: "Match me" },
   { href: "/compare/", text: "Compare", list: "compare" },
   { href: "/shortlist/", text: "Shortlist", list: "saved" },
@@ -16,12 +16,12 @@ const items: (Link | Group)[] = [
     { href: "/calendar/", text: "Timeline" },
     { href: "/getting-started/", text: "Getting Started" },
     { href: "/getting-started/#proposal", text: "Proposal Tips" },
-    { href: "/organizations/?summer=2026", text: "2026 Orgs" },
+    { href: "/?summer=2026", text: "2026 Orgs" },
     { href: "/odds/", text: "Selection Odds" },
     { href: "https://guide.summerofbitcoin.org", text: "Student Guide ↗" },
   ] },
   { text: "About", links: [
-    { href: "/", text: "Home" },
+    { href: "/landing/", text: "Overview" },
     { href: "/about/", text: "About the Data" },
     { href: "/api/", text: "Data API" },
     { href: "/privacy/", text: "Privacy" },
@@ -29,22 +29,22 @@ const items: (Link | Group)[] = [
   ] },
 ];
 const path = Astro.url.pathname.replace(/\/?$/, "/");
-/** "page" on the link's own page, "true" on pages below it, such as one org. */
-const current = (href: string) => (path === href ? "page" : path.startsWith(href) ? "true" : undefined);
+/** "page" on the link's own page, "true" on pages below it. The list is the home page, and orgs are below it. */
+const current = (href: string) => (path === href ? "page" : path.startsWith(href === "/" ? "/organizations/" : href) ? "true" : undefined);
 ---
 <div class="topbar">
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="/" aria-current={current("/") === "page" ? "page" : undefined}><img src="/favicon.svg" width="30" height="30" alt="" />SoB Explorer</a>
+  <a class="brand" href="/"><img src="/favicon.svg" width="30" height="30" alt="" />SoB Explorer</a>
   {search && (
-    <form action="/organizations/" role="search"><input id="nav-q" name="q" type="search" placeholder="Search orgs" aria-label="Search orgs" /></form>
+    <form action="/" role="search"><input id="nav-q" name="q" type="search" placeholder="Search orgs" aria-label="Search orgs" /></form>
   )}
   {items.map((item) => "links" in item ? (
     <details class="to drop" name="nav">
       <summary>{item.text}<svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" /></svg></summary>
-      <div>{item.links.map(({ href, text }) => <a href={href} aria-current={href === "/" ? undefined : current(href)}>{text}</a>)}</div>
+      <div>{item.links.map(({ href, text }) => <a href={href} aria-current={current(href)}>{text}</a>)}</div>
     </details>
   ) : (
-    <a class="to" href={item.href} aria-current={current(item.href)} data-orgs-link={item.href === "/organizations/" ? "" : undefined}>{item.text}{item.list && <>&nbsp;(<span data-count-of={item.list}>0</span>)</>}</a>
+    <a class="to" href={item.href} aria-current={current(item.href)} data-orgs-link={item.href === "/" ? "" : undefined}>{item.text}{item.list && <>&nbsp;(<span data-count-of={item.list}>0</span>)</>}</a>
   ))}
   <button class="theme" type="button" data-theme-switch aria-label="Switch between light and dark mode">
     <svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.7.7 0 0 0-.9-.9 9.9 9.9 0 1 0 12.9 12.9.7.7 0 0 0-.9-.9z" /></svg>

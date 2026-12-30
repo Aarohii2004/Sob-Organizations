@@ -5,4 +5,4 @@ import { defineConfig } from "astro/config";
 const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 const site = process.env.SITE_URL ?? (vercel ? `https://${vercel}` : "http://localhost:4321");
 
-export default defineConfig({ site, trailingSlash: "always", integrations: [sitemap()] });
+export default defineConfig({ site, trailingSlash: "always", integrations: [sitemap({ filter: (page) => !page.endsWith("/organizations/") })] });

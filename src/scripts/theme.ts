@@ -48,6 +48,10 @@ system.addEventListener("change", apply);
 addEventListener("storage", (event) => { if (event.key === KEY || event.key === null) { chosen = read(); apply(); } });
 addEventListener("pageshow", (event) => { if (event.persisted) { chosen = read() ?? chosen; apply(); } });
 
-// The router replaces the attributes on <html>, so set the theme again before the new page is drawn.
+// The router replaces the attributes on <html>. Put the theme on the new page first, because the phone menu
+// only folds once it is set, and the page would be measured too tall. The buttons need their labels after.
+document.addEventListener("astro:before-swap", (event) => {
+  event.newDocument.documentElement.dataset.theme = root.dataset.theme;
+});
 document.addEventListener("astro:after-swap", apply);
 apply();

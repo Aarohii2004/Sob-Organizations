@@ -72,7 +72,7 @@ const years = summary.summers.filter((y) => data.projects[y]);
         <div class="wrap">{data.topics.map((t) => <a class="tag" href={`/?topic=${encodeURIComponent(t)}#explore`}>{t}</a>)}</div>
         <h2>More in {AREAS[data.area]}</h2>
         <div class="wrap">{near.map((o) => <a class="tag" href={`/organizations/${o.id}/`}>{o.data.name}</a>)}</div>
-        <p><a href={`${REPO_URL}/edit/main/data/organizations/${org.id}.json`}>Edit this data on GitHub</a></p>
+        <p><a href={`${REPO_URL}/edit/master/data/organizations/${org.id}.json`}>Edit this data on GitHub</a></p>
       </aside>
     </div>
   </main>

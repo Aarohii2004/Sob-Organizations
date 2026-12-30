@@ -28,7 +28,7 @@ export const OFFICIAL_YEARS: Record<number, string> = {
 export const officialYearUrl = (y: number) => `https://www.summerofbitcoin.org/program-details?recordId=${OFFICIAL_YEARS[y]}`;
 
 export const MAX_COMPARE = 6;
-export const REPO = "Aarohii2004/sob-explorer";
+export const REPO = "Aarohii2004/Sob-Organizations";
 export const REPO_URL = `https://github.com/${REPO}`;
 
 /** Program totals, each from the linked announcement. */

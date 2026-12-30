@@ -153,7 +153,7 @@ test("header dropdowns open one at a time and close on Escape or a click elsewhe
   await page.goto("/odds/");
   const menu = page.locator("[data-menu]");
   if (await menu.isVisible()) await menu.click();
-  const [about, works] = [page.locator(".drop").first(), page.locator(".drop").last()];
+  const [works, about] = [page.locator(".drop").first(), page.locator(".drop").last()];
   await works.locator("summary").click();
   await expect(works.getByRole("link", { name: "Timeline" })).toBeVisible();
   await about.locator("summary").click();
@@ -316,6 +316,8 @@ test("the header fits on one line at desktop and tablet widths", async ({ page }
     await page.goto("/organizations/bdk/");
     const middle = (selector: string) => page.locator(selector).evaluate((el) => { const box = el.getBoundingClientRect(); return Math.round(box.top + box.height / 2); });
     expect(Math.abs((await middle(".brand")) - (await middle(".theme"))), `${width}px`).toBeLessThan(6);
+    // The search box shows its whole placeholder.
+    expect(await page.locator("#nav-q").evaluate((el) => el.clientWidth), `${width}px`).toBeGreaterThan(125);
   }
 });
 

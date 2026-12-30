@@ -31,7 +31,8 @@ button{cursor:pointer}
 .nav a,.nav summary{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;text-transform:uppercase;white-space:nowrap}
 .nav a:hover,.nav summary:hover,.nav [aria-current]:not(.brand),.drop:has([aria-current])>summary{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:currentColor;text-underline-offset:7px}
 .nav .brand{margin-right:auto;gap:10px;font-size:17px;text-transform:none;text-decoration:none}
-.nav form input{width:130px;min-height:40px;padding:0 12px;border:1.5px solid currentColor;border-radius:8px;background:none}
+.nav form{flex:1 1 150px;max-width:230px}
+.nav form input{width:100%;min-height:40px;padding:0 12px;border:1.5px solid currentColor;border-radius:8px;background:none}
 .nav form input::placeholder{color:inherit;opacity:1}
 .drop{position:relative}
 .drop summary{gap:8px;cursor:pointer;list-style:none}
@@ -285,8 +286,7 @@ textarea{display:block;width:100%;padding:14px;border:1.5px solid var(--line);bo
 /* Menu on phones and tablets. Without JavaScript the links simply stay visible. */
 @media(min-width:1241px) and (max-width:1380px){.nav{column-gap:18px}}
 @media(max-width:1240px){
-.nav form{order:1;width:100%;margin-top:8px}
-.nav form input{width:100%}
+.nav form{order:1;flex:none;width:100%;max-width:none;margin-top:8px}
 :root[data-theme] .menu{display:block}
 :root[data-theme] .nav:not(.open) .to{display:none}
 .nav .to{order:2;width:100%}

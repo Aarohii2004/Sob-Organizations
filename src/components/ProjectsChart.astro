@@ -1,0 +1,13 @@
+---
+import { LATEST, SUMMERS } from "../lib/constants";
+import type { LoadedOrg } from "../lib/load";
+import { plural, studentsIn, tookPart } from "../lib/orgs";
+const { org } = Astro.props as { org: LoadedOrg };
+const years = [...SUMMERS].reverse().map((y) => ({ y, n: studentsIn(org.data, y), here: tookPart(org.data, y) }));
+const max = Math.max(1, ...years.map((x) => x.n));
+const label = years.map(({ y, n, here }) => `${y}: ${n ? plural(n, "project") : here && y === LATEST ? "took part, count not published" : "none"}`).join(", ");
+---
+<div class="chart" role="img" aria-label={label} style={`--k:var(--${org.data.area})`}>
+  {years.map(({ y, n, here }) => <div><b>{n || (here ? "✓" : "")}</b><i class:list={{ on: n, tick: !n && here }} style={n ? `height:${(n / max) * 130}px` : ""} /><span>{y}</span></div>)}
+</div>
+{org.data.in2026 && <p class="sm">{LATEST} is ticked because projects per org aren't published yet.</p>}

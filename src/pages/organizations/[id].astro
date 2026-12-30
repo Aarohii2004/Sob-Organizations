@@ -1,0 +1,79 @@
+---
+import Nav from "../../components/Nav.astro";
+import Mono from "../../components/Mono.astro";
+import ProjectsChart from "../../components/ProjectsChart.astro";
+import Base from "../../layouts/Base.astro";
+import { AREAS, REPO_URL, officialYearUrl } from "../../lib/constants";
+import { orgs, technologyUrl, type LoadedOrg } from "../../lib/load";
+import { plural } from "../../lib/orgs";
+
+export const getStaticPaths = () => orgs.map((org) => ({ params: { id: org.id }, props: { org } }));
+
+const { org } = Astro.props as { org: LoadedOrg };
+const { data, summary, stats } = org;
+const code = data.github && `https://github.com/${data.github}`;
+const issues = data.github?.includes("/") && `${code}/issues?q=${encodeURIComponent('is:issue is:open label:"good first issue"')}`;
+const near = orgs.filter((o) => o.data.area === data.area && o.id !== org.id)
+  .sort((a, b) => b.summary.summers[0] - a.summary.summers[0] || b.summary.projects - a.summary.projects).slice(0, 6);
+const years = summary.summers.filter((y) => data.projects[y]);
+---
+<Base title={`${data.name} in Summer of Bitcoin | SoB Explorer`} description={`${data.description} See its Summer of Bitcoin projects and ideas.`}>
+  <header class:list={["ohead", { dk: data.area === "wallet" }]} style={`--k:var(--${data.area})`}>
+    <Nav />
+    <div class="lead">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href={`/?area=${data.area}#explore`}>{AREAS[data.area]}</a> / <span aria-current="page">{data.name}</span></nav>
+      <div class="ttl"><Mono org={org} /><h1>{data.name}</h1></div>
+      <p>{data.description}</p>
+      <div class="wrap">
+        <button class="btn" data-save={org.id} aria-pressed="false">Shortlist</button>
+        <button class="btn" data-compare={org.id} aria-pressed="false">Compare</button>
+        <button class="btn" data-copy-link={`/organizations/${org.id}/`}>Copy link</button>
+      </div>
+    </div>
+  </header>
+  <main class="band" id="main">
+    <div class="in ocols">
+      <div>
+        <section>
+          <h2>Projects by year</h2>
+          <dl class="nums">
+            <div><dt>Student projects</dt><dd>{summary.projects || "None yet"}</dd></div>
+            <div><dt>Summers</dt><dd>{summary.summers.length}</dd></div>
+            <div><dt>Most recent</dt><dd>{summary.summers[0]}</dd></div>
+          </dl>
+          <ProjectsChart org={org} />
+        </section>
+        <section>
+          <h2>Ideas for 2026</h2>
+          {data.ideas2026.length > 0 ? (
+            <ul class="li">{data.ideas2026.map((i) => <li><b>{i.title}</b>{i.summary} <small>{i.track === "designer" ? "Designer" : "Developer"}</small></li>)}</ul>
+          ) : <p>{data.in2026 ? "It was in the 2026 results but had no ideas on the official org page." : `It did not take part in 2026. Its last summer was ${summary.summers[0]}.`}</p>}
+        </section>
+        <section>
+          <h2>{summary.projects ? `${plural(summary.projects, "student project")} so far` : "Past projects"}</h2>
+          {years.length > 0 ? years.map((y) => (
+            <div class="py"><a href={officialYearUrl(y)} title={`Official ${y} project list`}><b>{y}</b></a><ul>{data.projects[y].map((p) => <li>{p.title}{p.students > 1 && <small> {p.students} students</small>}</li>)}</ul></div>
+          )) : <p>None listed yet. 2026 was its first summer.</p>}
+        </section>
+      </div>
+      <aside>
+        <h2>Get involved</h2>
+        <div class="wrap">
+          {code && <a class="btn solid" href={code}>GitHub{stats && ` (${plural(stats.stars, "star")})`}</a>}
+          {issues && <a class="btn" href={issues}>Good first issues{stats && ` (${stats.goodFirstIssues})`}</a>}
+          {data.official2026 && <a class="btn" href={data.official2026}>Official 2026 page</a>}
+          {data.website && <a class="btn" href={data.website}>Website</a>}
+          {data.chat?.url && <a class="btn" href={data.chat.url}>{data.chat.label}</a>}
+        </div>
+        {data.chat && !data.chat.url && <p style="margin:-12px 0 28px">Talk to them: {data.chat.label}</p>}
+        <h2>Stack</h2>
+        <div class="wrap">{data.stack.map((s) => s === "Design" ? <a class="tag" href="/?pick=design#explore">Design</a> : <a class="tag" href={technologyUrl(s)}>{s}</a>)}</div>
+        <h2>Topics</h2>
+        <div class="wrap">{data.topics.map((t) => <a class="tag" href={`/?topic=${encodeURIComponent(t)}#explore`}>{t}</a>)}</div>
+        <h2>More in {AREAS[data.area]}</h2>
+        <div class="wrap">{near.map((o) => <a class="tag" href={`/organizations/${o.id}/`}>{o.data.name}</a>)}</div>
+        <p><a href={`${REPO_URL}/edit/main/data/organizations/${org.id}.json`}>Edit this data on GitHub</a></p>
+      </aside>
+    </div>
+  </main>
+</Base>

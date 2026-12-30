@@ -1,0 +1,22 @@
+---
+import OrgCard from "../../components/OrgCard.astro";
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { sortOrgs } from "../../lib/filter";
+import { orgs, technologies } from "../../lib/load";
+import { plural } from "../../lib/orgs";
+
+export const getStaticPaths = () => technologies.map((t) => ({ params: { slug: t.slug }, props: { name: t.name } }));
+const { name } = Astro.props as { name: string };
+const byId = new Map(orgs.map((o) => [o.id, o]));
+const list = sortOrgs(orgs.filter((o) => o.data.stack.includes(name)).map((o) => o.summary), "recent").map((s) => byId.get(s.id)!);
+const recent = list.filter((o) => o.data.in2026).length;
+---
+<Base title={`${name} organizations in Summer of Bitcoin | SoB Explorer`} description={`${plural(list.length, "Summer of Bitcoin organization")} that use ${name}, with past student projects and 2026 ideas.`}>
+  <PageHead title={`${name} organizations`} crumb={name}><p>{plural(list.length, "org")} that use {name}. {recent} of them took part in 2026.</p></PageHead>
+  <main class="band" id="main"><div class="in">
+    <div class="grid">{list.map((org) => <OrgCard org={org} />)}</div>
+    <h2 class="sub">Other technologies</h2>
+    <div class="wrap">{technologies.filter((t) => t.name !== name).map((t) => <a class="tag" href={`/technology/${t.slug}/`}>{t.name}</a>)}</div>
+  </div></main>
+</Base>

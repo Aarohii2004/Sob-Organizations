@@ -103,7 +103,9 @@ Fixing data is the easiest way to start, because each org is a single JSON file.
 
 These orgs still need a logo: Lightning Network, lnprototest, pyasic and python-bitcoin-utils.
 
-Found a mistake or have an idea? [Open an issue](https://github.com/Aarohii2004/Sob-Organizations/issues/new/choose).
+- [Report a bug](https://github.com/Aarohii2004/Sob-Organizations/issues/new?template=bug.yml) if something on the site doesn't work
+- [Fix or add data](https://github.com/Aarohii2004/Sob-Organizations/issues/new?template=data.yml) if an org is wrong or missing
+- [Suggest a feature](https://github.com/Aarohii2004/Sob-Organizations/issues/new?template=feature.yml) if you have an idea
 
 ## About the data
 

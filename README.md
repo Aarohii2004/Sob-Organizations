@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="88" alt="">
   <h1>SoB Organizations</h1>
   <p>Find the Summer of Bitcoin organization that fits you.</p>
-  <p><a href="https://sob-organizations.vercel.app"><b>Open the site</b></a></p>
+  <p><a href="https://soborganizations.xyz"><b>soborganizations.xyz</b></a> · <a href="https://sob-organizations.vercel.app">sob-organizations.vercel.app</a></p>
 
   [![Stars](https://img.shields.io/github/stars/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations)
   [![Forks](https://img.shields.io/github/forks/Aarohii2004/Sob-Organizations?color=f7931a)](https://github.com/Aarohii2004/Sob-Organizations/forks)
